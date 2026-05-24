@@ -8,6 +8,8 @@ I did my Master's in Computer Science at [UFMG](https://ufmg.br/) under the supe
 
 ## News
 
+- **05.2026** Accepted to the [CVPR 2026 Doctoral Consortium](https://cvpr.thecvf.com/Conferences/2026/CallForDoctoralConsortium)!
+- **04.2026** Recognized as a Top 200 reviewer at [ICLR 2026](https://iclr.cc/).
 - **12.2025** We are organizing the fifth edition of the ["What is Next in Multimodal Foundation Models?"](https://mmfm-workshop.github.io/) Workshop (CVPR 2026)
 - **08.2025** Omni-R1 was accepted to [ASRU 2025](https://2025.ieeeasru.org/)! *(shortlisted for Best Student Paper!)*
 - **05.2025** Omni-R1, our latest work from the MIT-IBM Watson AI Sight and Sound Project, is out [on ArXiv](https://arxiv.org/abs/2505.09439v1)!
