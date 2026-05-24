@@ -26,7 +26,7 @@ I'm interested in audio-visual reasoning, multimodal large language models, self
 
 ### AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers
 **Edson Araujo**, Saurabhchand Bhati, M. Jehanzeb Mirza, Brian Kingsbury, Samuel Thomas, Rogerio Feris, James R. Glass, Hilde Kuehne
-[Project](https://edsonroteia.github.io/AVRT/) | [pre-print](https://edsonroteia.github.io/data/avrt.pdf)
+[Project](https://edsonroteia.github.io/AVRT/) | [arXiv](https://arxiv.org/abs/2604.16617)
 Composes multimodal reasoning traces from single-modality teachers via LLM merging. Achieves +7.8 avg. improvement on audio-visual benchmarks and +6.3 on audio benchmarks.
 
 ### TTA-Vid: Generalized Test-Time Adaptation for Video Reasoning
