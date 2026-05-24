@@ -1,6 +1,6 @@
 # Edson Araujo
 
-I'm a PhD Student at [University of Tubingen](https://uni-tuebingen.de/), working with [Prof. Hilde Kuehne](https://hildekuehne.github.io/). Our work is part of the [MIT-IBM Watson AI Sight and Sound Project](https://sightandsound.csail.mit.edu/), where I focus on audio-visual reasoning, multimodal large language models, and test-time adaptation.
+I'm a PhD Student at [University of Tubingen](https://uni-tuebingen.de/), working with [Prof. Hilde Kuehne](https://hildekuehne.github.io/) and co-advised by [Dr. Jim Glass](https://www.csail.mit.edu/person/jim-glass) (MIT CSAIL). Our work is part of the [MIT-IBM Watson AI Sight and Sound Project](https://sightandsound.csail.mit.edu/), where I focus on audio-visual reasoning, multimodal large language models, and test-time adaptation.
 
 I did my Master's in Computer Science at [UFMG](https://ufmg.br/) under the supervision of [Prof. Erickson Nascimento](https://homepages.dcc.ufmg.br/~erickson/), period in which I was able to collaborate in different research topics such as video summarization and image descriptors.
 
@@ -9,7 +9,7 @@ I did my Master's in Computer Science at [UFMG](https://ufmg.br/) under the supe
 ## News
 
 - **05.2026** Accepted to the [CVPR 2026 Doctoral Consortium](https://cvpr.thecvf.com/Conferences/2026/CallForDoctoralConsortium)!
-- **04.2026** Recognized as a Top 200 reviewer at [ICLR 2026](https://iclr.cc/).
+- **04.2026** Recognized as a *'Top 200'* reviewer at [ICLR 2026](https://iclr.cc/).
 - **12.2025** We are organizing the fifth edition of the ["What is Next in Multimodal Foundation Models?"](https://mmfm-workshop.github.io/) Workshop (CVPR 2026)
 - **08.2025** Omni-R1 was accepted to [ASRU 2025](https://2025.ieeeasru.org/)! *(shortlisted for Best Student Paper!)*
 - **05.2025** Omni-R1, our latest work from the MIT-IBM Watson AI Sight and Sound Project, is out [on ArXiv](https://arxiv.org/abs/2505.09439v1)!
