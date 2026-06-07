@@ -1,0 +1,498 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Edson Araujo">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CVPR 2026 — Sunday Picks</title>
+  <meta name="description" content="Curated CVPR 2026 Sunday sessions: orals and poster sessions on audio-visual, representation/SSL, and spatial reasoning with language models.">
+  <meta name="robots" content="noindex">
+  <script>
+    // Apply saved theme before paint to avoid a flash.
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --text: light-dark(#1a1a1a, #e4e6ea);
+      --muted: light-dark(#555, #a6abb4);
+      --bg: light-dark(#fff, #14161a);
+      --soft: light-dark(#f7f7f7, #1b1e24);
+      --card: light-dark(#fff, #191c22);
+      --border: light-dark(#e8e8e8, #2b2f37);
+      --link: light-dark(#1772d0, #6cb0f5);
+      --accent: #f09228;
+      --heading: light-dark(#111, #f4f5f7);
+      --authors: light-dark(#444, #b7bcc4);
+      --group-bg: light-dark(#fff6ea, #2a2010);
+      --group-border: light-dark(#f0c98a, #5a4216);
+      --chip-bg: light-dark(#eef2f6, #232831);
+      --chip-text: light-dark(#3a4654, #c2cad6);
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"]  { color-scheme: dark; }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 64px; }
+
+    .topbar {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    h1 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 4px; color: var(--heading); }
+    .sub { color: var(--muted); margin: 0 0 16px; font-size: 0.95rem; }
+    .backlink { font-size: 0.85rem; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .theme-btn {
+      flex: none;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      border-radius: 999px;
+      width: 40px; height: 40px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .theme-btn:active { transform: scale(0.94); }
+
+    /* Highlights card */
+    .pick-card {
+      background: var(--group-bg);
+      border: 1px solid var(--group-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 0 0 20px;
+    }
+    .pick-card h2 { margin: 0 0 8px; font-size: 1rem; color: var(--heading); }
+    .pick-card ul { margin: 0; padding-left: 18px; }
+    .pick-card li { margin: 5px 0; font-size: 0.92rem; }
+
+    /* Search */
+    .searchbar { position: relative; margin: 0 0 14px; }
+    #searchInput {
+      width: 100%;
+      padding: 12px 38px 12px 14px;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    #searchInput:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+    #searchInput::-webkit-search-cancel-button { display: none; }
+    .clear-search {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      border: none; background: var(--chip-bg); color: var(--chip-text);
+      width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 0.85rem; line-height: 1;
+    }
+
+    /* Filter chips */
+    .filters { margin: 0 0 16px; }
+    .filters-label { font-size: 0.8rem; color: var(--muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background .12s, border-color .12s, color .12s;
+    }
+    .filter[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #1a1a1a;
+      font-weight: 600;
+    }
+
+    /* Session accordions */
+    .session {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      margin: 0 0 14px;
+      overflow: hidden;
+    }
+    .session > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      user-select: none;
+    }
+    .session > summary::-webkit-details-marker { display: none; }
+    .session > summary:hover { background: var(--soft); }
+    .s-meta { flex: 1 1 auto; min-width: 0; }
+    .s-time { font-weight: 700; color: var(--heading); font-size: 1rem; }
+    .s-name { color: var(--text); font-size: 0.95rem; }
+    .s-loc { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+    .s-count {
+      flex: none;
+      font-size: 0.78rem;
+      color: var(--chip-text);
+      background: var(--chip-bg);
+      border-radius: 999px;
+      padding: 3px 9px;
+    }
+    .chev { flex: none; color: var(--muted); transition: transform .18s; font-size: 0.9rem; }
+    .session[open] .chev { transform: rotate(90deg); }
+
+    .note {
+      margin: 0 16px 4px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--soft);
+      border-radius: 9px;
+    }
+    .s-body { padding: 4px 8px 10px; }
+
+    .paper {
+      padding: 11px 8px;
+      border-top: 1px solid var(--border);
+    }
+    .s-body .paper:first-child { border-top: none; }
+    .paper.group, .paper.author {
+      background: var(--group-bg);
+      border-radius: 9px;
+      border-top: none;
+      margin: 4px 0;
+    }
+    .p-top { display: flex; gap: 8px; }
+    .p-id { flex: none; font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; font-size: 0.9rem; min-width: 42px; }
+    .p-title { font-size: 0.95rem; color: var(--text); }
+    .p-auth { color: var(--authors); font-size: 0.83rem; margin-top: 2px; }
+    .p-auth b { color: var(--text); }
+    .p-room { color: var(--muted); }
+    mark { background: var(--accent); color: #1a1a1a; border-radius: 3px; padding: 0 1px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .tag {
+      font-size: 0.72rem;
+      border-radius: 999px;
+      padding: 2px 8px;
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      white-space: nowrap;
+    }
+    .tag.t-av    { background: light-dark(#e3f0ff, #14283f); color: light-dark(#15508f, #8fc2ff); }
+    .tag.t-rep   { background: light-dark(#e6f7ec, #14301f); color: light-dark(#1d7a45, #84e0aa); }
+    .tag.t-spat  { background: light-dark(#f3e9ff, #281836); color: light-dark(#6a3aa0, #c79bf0); }
+    .tag.t-group { background: var(--accent); color: #1a1a1a; font-weight: 600; }
+    .tag.t-author{ background: light-dark(#ffe9e9, #3a1717); color: light-dark(#a83232, #ff9d9d); }
+
+    .empty { padding: 18px 12px; color: var(--muted); font-size: 0.9rem; text-align: center; }
+    .legend { color: var(--muted); font-size: 0.78rem; margin-top: 22px; line-height: 1.7; }
+    .footer { color: var(--muted); font-size: 0.78rem; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1>CVPR 2026 — Sunday Picks</h1>
+        <p class="sub">Curated orals &amp; poster sessions. Tap a session to expand; filter by tag below.</p>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+    </div>
+
+    <div class="pick-card">
+      <h2>★ Bullseyes — if you only catch a few</h2>
+      <ul>
+        <li><b>P5 #422 TTRV</b> &amp; <b>P6 #431 VisualOverload</b> — Kuehne/Glass, VLM + RL</li>
+        <li><b>P6 #226 "Hear you are"</b> — spatial reasoning + spatial sound + LLMs</li>
+        <li><b>P5 #145</b> Audiovisual Perception via Correspondence (Wei-Ning Hsu)</li>
+        <li><b>P5 #315</b> Teacher-Guided Dual-Path AV Representation Learning</li>
+        <li><b>P5 #453 AV-Reasoner</b> &amp; <b>P6 #635</b> SSL for AV Deepfake Detection</li>
+        <li><b>P6 #323 TimeBridge</b> — self-supervised video JEPA-style learning</li>
+      </ul>
+    </div>
+
+    <div class="searchbar">
+      <input id="searchInput" type="search" inputmode="search" autocomplete="off"
+             placeholder="Search title or author…" aria-label="Search by title or author">
+      <button id="clearSearch" class="clear-search" type="button" aria-label="Clear search" hidden>✕</button>
+    </div>
+
+    <div class="filters">
+      <p class="filters-label">Filter by tag</p>
+      <div class="filter-row" id="filterRow"></div>
+    </div>
+
+    <div id="sessions"></div>
+
+    <div class="legend">
+      <b>Tags:</b>
+      <span class="tag t-av">AV</span> audio-visual ·
+      <span class="tag t-rep">Rep</span> representation/SSL ·
+      <span class="tag t-spat">Spatial+LM</span> spatial + language models ·
+      <span class="tag t-author">Author</span> named authors ·
+      <span class="tag t-group">Group</span> Kuehne/Glass
+    </div>
+    <p class="footer">Slots may shift — confirm board numbers &amp; times in the official app.</p>
+  </div>
+
+  <script>
+    // ---- Tag definitions ----
+    const TAGS = {
+      av:     { label: "AV",         cls: "t-av" },
+      rep:    { label: "Rep",        cls: "t-rep" },
+      spat:   { label: "Spatial+LM", cls: "t-spat" },
+      author: { label: "Author",     cls: "t-author" },
+      group:  { label: "Group",      cls: "t-group" },
+    };
+
+    // ---- Data ----
+    const SESSIONS = [
+      {
+        time: "9:00–10:15", name: "Oral Session 5", loc: "Dynamic Perception · Generalization",
+        note: "Schedule overview puts Oral 5 at 9:00–10:15 (per-session header says 10:15–11:30, which collides with Keynote 3 — double-check the app).",
+        papers: [
+          { id: "5A #2", title: "Global-Aware Edge Prioritization for Pose Graph Initialization", room: "Bluebird Ballroom", auth: "Tong Wei, <b>Giorgos Tolias</b>, Jiri Matas, Daniel Barath", tags: ["author"] },
+          { id: "5B #1", title: "AToken: A Unified Tokenizer for Vision", room: "Four Seasons Ballroom", auth: "Jiasen Lu, Liangchen Song, Mingze Xu, Byeongjoo Ahn, Yanjun Wang, Chen Chen, Afshin Dehghan, Yinfei Yang", tags: ["rep"] },
+        ]
+      },
+      {
+        time: "11:45–13:45", name: "Poster Session 5", loc: "ExHall F",
+        papers: [
+          { id: "#58",  title: "FoleyDirector: Temporal Controllable Video-to-Audio Generation", auth: "You Li, Dewei Zhou, Fan Ma, Fu Li, Dongliang He, Yi Yang", tags: ["av"] },
+          { id: "#65",  title: "TIPSv2: Vision-Language Pretraining with Enhanced Patch-Text Alignment", auth: "Bingyi Cao, Koert Chen, Kevis-Kokitsi Maninis, Kaifeng Chen, Arjun Karpur, Ye Xia, Sahil Dua, Tanmaya Dabral, Guangxing Han, Bohyung Han, Joshua Ainslie, Alex Bewley, Mithun Jacob, René Wagner, Washington Ramos, Krzysztof Choromanski, Mojtaba Seyedhosseini, Howard Zhou, <b>Andre Araujo</b>", tags: ["author","rep"] },
+          { id: "#66",  title: "BioVITA: Visual-Textual-Acoustic Alignment", auth: "Risa Shinoda, Kaede Shiohara, Nakamasa Inoue, Kuniaki Saito, Hiroaki Santo, Fumio Okura", tags: ["av"] },
+          { id: "#103", title: "Harmonic Canvas: Visually-Guided Music Style Transfer", auth: "Yue Lei, Siqi Yang, Ting Zhong, Fan Zhou", tags: ["av"] },
+          { id: "#145", title: "Pushing the Frontier of Audiovisual Perception with Large-Scale Correspondence Learning", auth: "Apoorv Vyas, Heng-Jui Chang, Cheng-Fu Yang, Po-Yao Huang, Luya Gao, Julius Richter, Sanyuan Chen, Matthew Le, Piotr Dollár, Christoph Feichtenhofer, Ann Lee, Wei-Ning Hsu", tags: ["av","rep"], star: true },
+          { id: "#147", title: "SonoWorld: From One Image to a 3D Audio-Visual Scene", auth: "Derong Jin, Xiyi Chen, Ming C. Lin, Ruohan Gao", tags: ["av","spat"] },
+          { id: "#150", title: "Easy2Hard: Unmatched Modalities as Negatives in Contrastive Learning", auth: "Zhicheng Yang, Yichen Liu, Chang Ge, Xiaopeng Jiang", tags: ["rep"] },
+          { id: "#221", title: "Curvature-Aware Captioning: Geodesic Attention for 3D Scene Understanding", auth: "Ziyao He, Yingjie Liu, Zhang Yangrui, Mingsong Chen, Xuan Tang, Xian Wei", tags: ["spat"] },
+          { id: "#222", title: "SPREAD: Spatial-Physical Reasoning via Geometry-Aware Diffusion", auth: "Minzhang Li, Kuixiang Shao, Xuebing Li, Yuyang Jiao, Yinuo Bai, Hengan Zhou, Sixian Shen, Jiayuan Gu, Jingyi Yu", tags: ["spat"] },
+          { id: "#224", title: "SpatialScore: Comprehensive Evaluation for Spatial Intelligence", auth: "Haoning Wu, Xiao Huang, Yaohui Chen, Ya Zhang, Yanfeng Wang, Weidi Xie", tags: ["spat"] },
+          { id: "#226", title: "VLM-3R: VLMs Augmented with Instruction-Aligned 3D Reconstruction", auth: "Zhiwen Fan, Jian Zhang, Renjie Li, Junge Zhang, Runjin Chen, Hezhen Hu, Kevin Wang, Peihao Wang, Huaizhi Qu, Shijie Zhou, Dilin Wang, Zhicheng Yan, Hongyu Xu, Justin Theiss, Tianlong Chen, Jiachen Li, Zhengzhong Tu, Zhangyang Wang, Rakesh Ranjan", tags: ["spat"] },
+          { id: "#228", title: "Multi-SpatialMLLM: Multi-Frame Spatial Understanding with MLLMs", auth: "Runsen Xu, Weiyao Wang, Hao Tang, Xingyu Chen, Xiaodong Wang, Fu-Jen Chu, Matt Feiszli, Kevin J. Liang", tags: ["spat"] },
+          { id: "#229", title: "LocateAnything3D: Vision-Language 3D Detection with Chain-of-Sight", auth: "Yunze Man, Shihao Wang, Guowen Zhang, Johan Bjorck, Liang-Yan Gui, Jim Fan, Jan Kautz, Yu-Xiong Wang, Zhiding Yu", tags: ["spat"] },
+          { id: "#236", title: "SAVE: Speech-Aware Video Representation Learning for Video-Text Retrieval", auth: "Ruixiang Zhao, Zhihao Xu, Bangxiang Lan, Zijie Xin, Jingyu Liu, Xirong Li", tags: ["av","rep"] },
+          { id: "#244", title: "From Static to Dynamic: Self-supervised Image-to-Video Representation Transfer", auth: "Yang Liu, Qianqian Xu, Peisong Wen, Siran Dai, Xilin Zhao, Qingming Huang", tags: ["rep"] },
+          { id: "#251", title: "Finding Distributed Object-Centric Properties in Self-Supervised Transformers", auth: "Samyak Rawlekar, Amitabh Swain, Yujun Cai, Yiwei Wang, Ming-Hsuan Yang, Narendra Ahuja", tags: ["rep"] },
+          { id: "#254", title: "Mechanisms of Object Localization in Vision–Language Models", auth: "Timothy Schaumlöffel, Martina G. Vilas, Gemma Roig", tags: ["spat"] },
+          { id: "#267", title: "Exploring Visual Pretraining for Learning Language Intelligence", auth: "Zhonghan Zhao, Yiming Zhang, Wenwei Zhang, Haiteng Zhao, Xingguang Wei, Zhangwei Gao, Kuikun Liu, Yuzhe Gu, Size Wu, Haian Huang, Jianfei Gao, Haijun Lv, Demin Song, Yunhua Zhou, Qipeng Guo, Gaoang Wang, Kai Chen", tags: ["rep"] },
+          { id: "#301", title: "CaST-Bench: Causal Chain-Grounded Spatio-Temporal Reasoning for VideoQA", auth: "Mingfang Zhang, Jingjing Pan, Ashutosh Kumar, Rajat Saini, Mustafa Erdogan, Hsuan-Kung Yang, Caixin Kang, Yifei Huang, Yoichi Sato, Quan Kong", tags: ["spat"] },
+          { id: "#312", title: "In Pursuit of Pixel Supervision for Visual Pre-training", auth: "Lihe Yang, Shang-Wen Li, Yang Li, Xinjie Lei, Dong Wang, Abdelrahman Mohamed, Saining Xie, Hengshuang Zhao, Kaiming He, Hu Xu", tags: ["rep"] },
+          { id: "#315", title: "Semantic Noise Reduction via Teacher-Guided Dual-Path Audio-Visual Representation Learning", auth: "Linge Wang, Yingying Chen, Bingke Zhu, Lu Zhou, Jinqiao Wang", tags: ["av","rep"], star: true },
+          { id: "#397", title: "Hierarchical Long Video Understanding with Audiovisual Entity Cohesion + Agentic Search", auth: "Xinlei Yin, Xiulian Peng, Xiao Li, Zhiwei Xiong, Yan Lu", tags: ["av"] },
+          { id: "#422", title: "TTRV: Test-Time RL for Vision Language Models", auth: "Akshit Singh, Shyam Marjit, Wei Lin, Paul Gavrikov, Serena Yeung-Levy, <b>Hilde Kuehne</b>, Rogerio Feris, Sivan Doveh, <b>James Glass</b>, M. Jehanzeb Mirza", tags: ["group"], star: true },
+          { id: "#453", title: "AV-Reasoner: Clue-Grounded Audio-Visual Counting for MLLMs", auth: "Lidong Lu, Guo Chen, Zhu Wei, Zhiqi Li, Yicheng Liu, Tong Lu", tags: ["av","spat"], star: true },
+          { id: "#634", title: "AVFakeBench: Audio-Video Forgery Detection for AV-LMMs", auth: "Shuhan Xia, Peipei Li, Xuannan Liu, Dongsen Zhang, Xinyu Guo, Zekun Li", tags: ["av"] },
+        ]
+      },
+      {
+        time: "14:00–15:15", name: "Oral Session 6", loc: "Multimodal Reasoning · Four Seasons Ballroom",
+        papers: [
+          { id: "6B #1", title: "CineBrain: Multi-Modal Audiovisual Brain Dataset for Brain-Conditioned Video Generation", auth: "Jianxiong Gao, Yichang Liu, Baofeng Yang, Jianfeng Feng, Yanwei Fu", tags: ["av"] },
+          { id: "6B #2", title: "Hearing the Room Through the Shape of the Drum: Sound Recovery from Surface Vibrations", auth: "Shai Bagon, Matan Kichler, Mark Sheinin", tags: ["av"] },
+        ]
+      },
+      {
+        time: "15:30–17:30", name: "Poster Session 6", loc: "ExHall A",
+        note: "#224–#236 is a dedicated spatial-reasoning-in-VLMs cluster — one row sweeps most spatial+LM targets.",
+        papers: [
+          { id: "#48",  title: "Hear What Matters! Text-conditioned Selective Video-to-Audio Generation", auth: "Junwon Lee, Juhan Nam, Jiyoung Lee", tags: ["av"] },
+          { id: "#63",  title: "A Mixed Diet Makes DINO An Omnivorous Vision Encoder", auth: "Rishabh Kabra, Maks Ovsjanikov, Drew A. Hudson, Ye Xia, Skanda Koppula, <b>Andre Araujo</b>, Joao Carreira, Niloy J. Mitra", tags: ["author","rep"] },
+          { id: "#85",  title: "Multi-Scale Gaussian-Language Map for Zero-shot Embodied Navigation & Reasoning", auth: "Sixian Zhang, Yiyao Wang, Xinhang Song, Keming Zhang, Zijian Xu, Shuqiang Jiang", tags: ["spat"] },
+          { id: "#87",  title: "SpaceTools: Tool-Augmented Spatial Reasoning via Double Interactive RL", auth: "Siyi Chen, Mikaela Angelina Uy, Chan Hee Song, Faisal Ladhak, Adithyavairavan Murali, Qing Qu, Stan Birchfield, Valts Blukis, Jonathan Tremblay", tags: ["spat"] },
+          { id: "#91",  title: "MSGNav: Multi-modal 3D Scene Graph for Zero-Shot Embodied Navigation", auth: "Xun Huang, Shijia Zhao, Yunxiang Wang, Xin Lu, Wanfa Zhang, Rongsheng Qu, Weixin Li, Yunhong Wang, Chenglu Wen", tags: ["spat"] },
+          { id: "#93",  title: "MANSION: Multi-floor Language-to-3D Scene Generation for Long-horizon Tasks", auth: "Lirong Che, Shuo Wen, Shan Huang, Chuang Wang, Yuzhe Yang, Gregory Dudek, Xueqian Wang, Jian Su", tags: ["spat"] },
+          { id: "#158", title: "Cinematic Audio Source Separation Using Visual Cues", auth: "Kang Zhang, Suyeon Lee, Arda Senocak, Joon Son Chung", tags: ["av"] },
+          { id: "#224", title: "Scenes as Tokens: NDT Tokenizer for 3D Vision–Language Understanding", auth: "Yutao Tang, Cheng Zhao, Gaurav Mittal, Rohith Kukkala, Rama Chellappa, Cheng Peng, Mei Chen", tags: ["spat"] },
+          { id: "#225", title: "LangRef3DGS: Language-Guided 3D Referential Segmentation via 3DGS", auth: "Xulun Ye, Qin Zhang, Kun Zhou", tags: ["spat"] },
+          { id: "#226", title: "Hear you are: Teaching LLMs Spatial Reasoning with Vision and Spatial Sound", auth: "Hyeonggon Ryu, Joon Son Chung, David Harwath", tags: ["av","spat"], star: true },
+          { id: "#227", title: "EgoMind: Spatial Cognition through Linguistic Reasoning in MLLMs", auth: "Zhenghao Chen, Huiqun Wang, Di Huang", tags: ["spat"] },
+          { id: "#228", title: "SAQN: Semantic Adaptive Query Network for 3D Referring Expression Segmentation", auth: "Jiale Huang, Shangfei Wang", tags: ["spat"] },
+          { id: "#229", title: "EagleVision: BEV-grounding Chain-of-Thought for Spatial Intelligence", auth: "Jiaxu Wan, Xu Wang, Mengwei Xie, Hang Zhang, Mu Xu, Yang Han, Ding Yuan, Hong Zhang, Yifan Yang", tags: ["spat"] },
+          { id: "#230", title: "Abstract 3D Perception for Spatial Intelligence in Vision-Language Models", auth: "Yifan Liu, Fangneng Zhan, Kaichen Zhou, Yilun Du, Paul Pu Liang, Hanspeter Pfister", tags: ["spat"] },
+          { id: "#231", title: "PV-Ground: Text-Guided Point-Voxel Interaction for 3D Visual Grounding", auth: "Junpeng Shang, Feifei Shao, Jun Xiao, Lin Li, Hongwei Wang, Dongfang Ma", tags: ["spat"] },
+          { id: "#232", title: "Masking Matters: Unlocking Spatial Reasoning of LLMs for 3D Scene-Language Understanding", auth: "Yerim Jeon, Miso Lee, WonJun Moon, Jae-Pil Heo", tags: ["spat"] },
+          { id: "#233", title: "SpatialStack: Layered Geometry-Language Fusion for 3D VLM Spatial Reasoning", auth: "Jian Zhang, Shijie Zhou, Bangya Liu, Achuta Kadambi, Zhiwen Fan", tags: ["spat"] },
+          { id: "#234", title: "Geometrically-Constrained Agent for Spatial Reasoning", auth: "Zeren Chen, Xiaoya Lu, Zhijie Zheng, Pengrui Li, Lehan He, Yijin Zhou, Jing Shao, Bohan Zhuang, Lu Sheng", tags: ["spat"] },
+          { id: "#236", title: "R4: Retrieval-Augmented Reasoning for VLMs in 4D Spatio-Temporal Space", auth: "Tin Stribor Sohn, Maximilian Dillitzer, Jason J. Corso, Eric Sax", tags: ["spat"] },
+          { id: "#248", title: "Seeing without Pixels: Perception from Camera Trajectories", auth: "Zihui Xue, <b>Kristen Grauman</b>, <b>Dima Damen</b>, Andrew Zisserman, Tengda Han", tags: ["author"] },
+          { id: "#253", title: "SkillSight: First-Person Skill Assessment with Gaze", auth: "Chi Hsuan Wu, Ashutosh Kumar, <b>Kristen Grauman</b>", tags: ["author"] },
+          { id: "#278", title: "OpenVision 2: Generative Pretrained Visual Encoders for Multimodal Learning", auth: "Yanqing Liu, Xianhang Li, Letian Zhang, Zirui Wang, Zeyu Zheng, Yuyin Zhou, Cihang Xie", tags: ["rep"] },
+          { id: "#308", title: "Spatial Matters: Position-Guided 3D Referring Expression Segmentation", auth: "Yabing Wang, Zhuotao Tian, Le Wang, Zheng Qin, Sanping Zhou", tags: ["spat"] },
+          { id: "#323", title: "TimeBridge: Self-Supervised Video Representation Learning (Start-End Joint Embedding)", auth: "Qin Wang, Abigail Morrison, Hanno Scharr, Kai Krajsek", tags: ["rep"], star: true },
+          { id: "#325", title: "Residual Connections Harm Generative Representation Learning", auth: "Xiao Zhang, Ruoxi Jiang, William Gao, Rebecca Willet, Michael Maire", tags: ["rep"] },
+          { id: "#364", title: "SpaceDrive: Infusing Spatial Awareness into VLM-based Autonomous Driving", auth: "Peizheng Li, Zhenghao Zhang, David Holtz, Hang Yu, Yutong Yang, Yuzhi Lai, Rui Song, Andreas Geiger, Andreas Zell", tags: ["spat"] },
+          { id: "#431", title: "VisualOverload: Probing Visual Understanding of VLMs in Dense Scenes", auth: "Paul Gavrikov, Wei Lin, M. Jehanzeb Mirza, Soumya Jahagirdar, Muhammad Huzaifa, Sivan Doveh, <b>James Glass</b>, Serena Yeung-Levy, <b>Hilde Kuehne</b>", tags: ["group"], star: true },
+          { id: "#481", title: "VLM-Loc: Localization in Point Cloud Maps via Vision-Language Models", auth: "Shuhao Kang, Youqi Liao, Peijie Wang, Wenlong Liao, Qilin Zhang, Benjamin Busam, Xieyuanli Chen, Yun Liu", tags: ["spat"] },
+          { id: "#548", title: "Teaching DINOv3 About Partial 3D Geometry: A Self-Supervised Approach", auth: "Viktoria Ehm, Dongliang Cao, Riccardo Marin, Daniel Scholz, Weikang Wang, Florian Bernard, Daniel Cremers", tags: ["rep"] },
+          { id: "#635", title: "Investigating Self-Supervised Representations for Audio-Visual Deepfake Detection", auth: "Dragos-Alexandru Boldisor, Stefan Smeu, Dan Oneata, Elisabeta Oneata", tags: ["av","rep"], star: true },
+          { id: "#667", title: "Hierarchical Codec Diffusion for Video-to-Speech Generation", auth: "Jiaxin Ye, Gaoxiang Cong, Chenhui Wang, Xin-Cheng Wen, Zhaoyang Li, Boyuan Cao, Hongming Shan", tags: ["av"] },
+          { id: "#671", title: "Hear What You See: Video-to-Audio Generation with DiT + Alignment-Ranked DPO", auth: "Kai Wang, Tao Zhou, Jiayi Lei, Jing Wang, Jinman Zhao, Weiguo Pian, Yuan Cheng, Yapeng Tian, Peng Gao, Bin Fu, Yihao Liu, Dimitrios Hatzinakos, Yuewen Cao", tags: ["av"] },
+          { id: "#704", title: "MusicInfuser: Making Video Diffusion Listen and Dance", auth: "Susung Hong, Ira Kemelmacher-Shlizerman, Brian Curless, Steven M. Seitz", tags: ["av"] },
+        ]
+      },
+    ];
+
+    // ---- Render ----
+    let activeFilters = new Set();
+    let query = "";
+
+    function tagHTML(t) {
+      const def = TAGS[t];
+      return `<span class="tag ${def.cls}">${def.label}</span>`;
+    }
+
+    // Strip <b> tags so we can search/highlight on plain text.
+    function plain(s) { return s.replace(/<\/?b>/g, ""); }
+
+    function escapeHTML(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    // Highlight query matches in plain text; preserves bold authors by re-bolding.
+    function mark(text, boldNames) {
+      let out = escapeHTML(text);
+      if (query) {
+        const re = new RegExp("(" + query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+        out = out.replace(re, "<mark>$1</mark>");
+      }
+      // Re-apply bold for named authors (from original <b>…</b> spans).
+      boldNames.forEach(n => {
+        const safe = escapeHTML(n).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        out = out.replace(new RegExp(safe, "g"), "<b>" + escapeHTML(n) + "</b>");
+      });
+      return out;
+    }
+
+    function boldNamesOf(html) {
+      const m = html.match(/<b>(.*?)<\/b>/g) || [];
+      return m.map(x => x.replace(/<\/?b>/g, ""));
+    }
+
+    function matchesQuery(p) {
+      if (!query) return true;
+      const hay = (plain(p.title) + " " + plain(p.auth)).toLowerCase();
+      return hay.includes(query.toLowerCase());
+    }
+
+    function paperHTML(p) {
+      const cls = p.tags.includes("group") ? "paper group" : (p.tags.includes("author") ? "paper author" : "paper");
+      const titleStar = p.star ? "★ " : "";
+      const bn = boldNamesOf(p.auth);
+      const titlePlain = plain(p.title);
+      const authPlain = plain(p.auth);
+      const roomHTML = p.room ? ` <span class="p-room">· ${escapeHTML(p.room)}</span>` : "";
+      return `<div class="${cls}">
+        <div class="p-top">
+          <span class="p-id">${p.id}</span>
+          <span class="p-title">${titleStar}${mark(titlePlain, [])}</span>
+        </div>
+        <div class="p-auth">${mark(authPlain, bn)}${roomHTML}</div>
+        <div class="tags">${p.tags.map(tagHTML).join('')}</div>
+      </div>`;
+    }
+
+    function render() {
+      const root = document.getElementById('sessions');
+      root.innerHTML = '';
+      const active = activeFilters.size > 0 || query.length > 0;
+      let shown = 0;
+      SESSIONS.forEach((s, i) => {
+        const visible = s.papers.filter(p =>
+          (activeFilters.size === 0 || p.tags.some(t => activeFilters.has(t))) && matchesQuery(p));
+        if (active && visible.length === 0) return;
+        shown += visible.length;
+
+        const det = document.createElement('details');
+        det.className = 'session';
+        // Open by default when not filtering; always open when filtering/searching.
+        det.open = active ? true : (i === 1 || i === 3);
+        det.innerHTML = `
+          <summary>
+            <div class="s-meta">
+              <span class="s-time">${s.time}</span> &middot; <span class="s-name">${s.name}</span>
+              <div class="s-loc">${s.loc}</div>
+            </div>
+            <span class="s-count">${visible.length}</span>
+            <span class="chev">▶</span>
+          </summary>
+          ${s.note ? `<div class="note">⚠︎ ${s.note}</div>` : ''}
+          <div class="s-body">${visible.map(paperHTML).join('') || '<div class="empty">No matching papers.</div>'}</div>`;
+        root.appendChild(det);
+      });
+      if (active && shown === 0) {
+        root.innerHTML = '<div class="empty">No papers match your search/filter.</div>';
+      }
+    }
+
+    // ---- Filters ----
+    function buildFilters() {
+      const row = document.getElementById('filterRow');
+      Object.keys(TAGS).forEach(key => {
+        const btn = document.createElement('button');
+        btn.className = 'filter';
+        btn.type = 'button';
+        btn.textContent = TAGS[key].label;
+        btn.setAttribute('aria-pressed', 'false');
+        btn.addEventListener('click', () => {
+          if (activeFilters.has(key)) { activeFilters.delete(key); btn.setAttribute('aria-pressed','false'); }
+          else { activeFilters.add(key); btn.setAttribute('aria-pressed','true'); }
+          render();
+        });
+        row.appendChild(btn);
+      });
+    }
+
+    // ---- Theme toggle ----
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      let next;
+      if (cur === 'dark') next = 'light';
+      else if (cur === 'light') next = 'dark';
+      else {
+        // No explicit choice yet: flip relative to OS preference.
+        next = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+
+    // ---- Search ----
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearSearch');
+    searchInput.addEventListener('input', () => {
+      query = searchInput.value.trim();
+      clearBtn.hidden = query.length === 0;
+      render();
+    });
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = ''; query = ''; clearBtn.hidden = true;
+      searchInput.focus();
+      render();
+    });
+
+    buildFilters();
+    render();
+  </script>
+</body>
+</html>
