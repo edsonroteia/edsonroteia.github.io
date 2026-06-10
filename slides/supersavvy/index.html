@@ -74,7 +74,7 @@ code{font-family:var(--mono); font-size:13px; background:#e8ebf0; padding:2px 7p
     <table style="max-width:560px; margin-top:34px">
       <tr><th></th><th>oracle timing</th><th>fully realistic</th></tr>
       <tr><td>best single model (SpatialStack)</td><td>49.6</td><td>45.0</td></tr>
-      <tr class="hl"><td>ours (test-time collaboration)</td><td class="best">54.1</td><td class="best">50.1+</td></tr>
+      <tr class="hl"><td>ours (test-time collaboration)</td><td class="best">54.1</td><td class="best">51.3</td></tr>
     </table>
   </div>
   <div class="footer"><span>SAVVY-Bench · 1,522 questions · Aria Everyday Activities</span><span>1 / 9</span></div>
@@ -296,10 +296,10 @@ code{font-family:var(--mono); font-size:13px; background:#e8ebf0; padding:2px 7p
         <table>
           <tr><td>official protocol (full clip)</td><td class="mut">45.0</td></tr>
           <tr><td>+ Whisper grounding</td><td>47.8</td></tr>
-          <tr class="hl"><td>+ DOA collaboration</td><td class="best">50.1</td></tr>
-          <tr><td>+ curated exo (in progress)</td><td>≈51.5</td></tr>
+          <tr><td>+ DOA collaboration</td><td>50.1</td></tr>
+          <tr class="hl"><td>+ curated exo — full system</td><td class="best">51.3</td></tr>
         </table>
-        <p style="margin-top:8px">The realistic system already <b>beats oracle SpatialStack</b> (49.6): the audio expert more than pays for imperfect timing.</p>
+        <p style="margin-top:8px">The realistic end-to-end system (51.3) <b>beats oracle SpatialStack</b> (49.6) by +1.7: the collaboration more than pays for imperfect timing. Per-task: .706 / .397 / .614 / .336.</p>
         <h3 style="margin-top:14px">Packaging</h3>
         <p>One entry point (<code>savvy_e2e.py</code>): prep → infer → fuse, idempotent stages, oracle mode reproduces 54.12 exactly.</p>
       </div>
