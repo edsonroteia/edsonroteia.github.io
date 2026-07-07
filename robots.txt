@@ -4,5 +4,6 @@ User-agent: *
 Allow: /
 
 Disallow: /data/
+Allow: /data/Edson_CV.pdf
 
 Sitemap: https://edsonroteia.github.io/sitemap.xml

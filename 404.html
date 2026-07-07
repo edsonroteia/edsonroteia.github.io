@@ -1,0 +1,56 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page not found · Edson Araujo</title>
+    <meta name="robots" content="noindex">
+    <script>
+      // Apply a saved theme choice before paint so there's no flash.
+      // No saved choice = follow the OS (handled in CSS via color-scheme).
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <!-- Absolute paths: 404 can be served at any URL depth. -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/stylesheet.css">
+    <style>
+      /* Center the small message block vertically without extra classes. */
+      .notfound {
+        min-height: 60vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .notfound .code {
+        font-family: 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+        font-size: 64px;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--accent);
+        margin: 0 0 8px 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="main-container">
+      <section class="notfound">
+        <p class="code">404</p>
+        <h1>Page not found</h1>
+        <p>Sorry, that page doesn't exist or has moved.</p>
+        <nav class="header-links" aria-label="Recovery links">
+          <a href="https://edsonroteia.github.io/">Home</a>
+        </nav>
+      </section>
+    </main>
+  </body>
+</html>

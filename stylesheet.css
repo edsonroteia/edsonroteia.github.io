@@ -51,7 +51,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(https://fonts.gstatic.com/s/sourceserifpro/v15/neIQzD-0qpwxpaWvJW_CGxGpZNqRS5pCoPgZKqWi.woff2) format('woff2');
+  src: url(fonts/source-serif-pro-600-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -61,7 +61,7 @@
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: local('Lato Italic'), local('Lato-Italic'), url(https://fonts.gstatic.com/s/lato/v15/S6u8w4BMUTPHjxsAUi-qNiXg7eU0.woff2) format('woff2');
+  src: local('Lato Italic'), local('Lato-Italic'), url(fonts/lato-v15-latin-ext-400-italic.woff2) format('woff2');
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 /* latin */
@@ -70,7 +70,7 @@
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: local('Lato Italic'), local('Lato-Italic'), url(https://fonts.gstatic.com/s/lato/v15/S6u8w4BMUTPHjxsAXC-qNiXg7Q.woff2) format('woff2');
+  src: local('Lato Italic'), local('Lato-Italic'), url(fonts/lato-v15-latin-400-italic.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 /* latin-ext */
@@ -79,7 +79,7 @@
   font-style: italic;
   font-weight: 700;
   font-display: swap;
-  src: local('Lato Bold Italic'), local('Lato-BoldItalic'), url(https://fonts.gstatic.com/s/lato/v15/S6u_w4BMUTPHjxsI5wq_FQftx9897sxZ.woff2) format('woff2');
+  src: local('Lato Bold Italic'), local('Lato-BoldItalic'), url(fonts/lato-v15-latin-ext-700-italic.woff2) format('woff2');
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 /* latin */
@@ -88,7 +88,7 @@
   font-style: italic;
   font-weight: 700;
   font-display: swap;
-  src: local('Lato Bold Italic'), local('Lato-BoldItalic'), url(https://fonts.gstatic.com/s/lato/v15/S6u_w4BMUTPHjxsI5wq_Gwftx9897g.woff2) format('woff2');
+  src: local('Lato Bold Italic'), local('Lato-BoldItalic'), url(fonts/lato-v15-latin-700-italic.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 /* latin-ext */
@@ -97,7 +97,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: local('Lato Regular'), local('Lato-Regular'), url(https://fonts.gstatic.com/s/lato/v15/S6uyw4BMUTPHjxAwXiWtFCfQ7A.woff2) format('woff2');
+  src: local('Lato Regular'), local('Lato-Regular'), url(fonts/lato-v15-latin-ext-400.woff2) format('woff2');
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 /* latin */
@@ -106,7 +106,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: local('Lato Regular'), local('Lato-Regular'), url(https://fonts.gstatic.com/s/lato/v15/S6uyw4BMUTPHjx4wXiWtFCc.woff2) format('woff2');
+  src: local('Lato Regular'), local('Lato-Regular'), url(fonts/lato-v15-latin-400.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 /* latin-ext */
@@ -115,7 +115,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: local('Lato Bold'), local('Lato-Bold'), url(https://fonts.gstatic.com/s/lato/v15/S6u9w4BMUTPHh6UVSwaPGQ3q5d0N7w.woff2) format('woff2');
+  src: local('Lato Bold'), local('Lato-Bold'), url(fonts/lato-v15-latin-ext-700.woff2) format('woff2');
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 /* latin */
@@ -124,7 +124,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: local('Lato Bold'), local('Lato-Bold'), url(https://fonts.gstatic.com/s/lato/v15/S6u9w4BMUTPHh6UVSwiPGQ3q5d0.woff2) format('woff2');
+  src: local('Lato Bold'), local('Lato-Bold'), url(fonts/lato-v15-latin-700.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -380,8 +380,11 @@ h1 {
 h2 {
   margin: 0 0 16px 0;
   font-weight: 600;
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 20px;
+  /* Serif shared with the h1 for a cohesive display identity. Serif reads a
+     touch larger at a given size, so 21px keeps the same visual weight the
+     20px Lato had while gaining the display character. */
+  font-family: 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+  font-size: 21px;
   color: var(--heading-2);
   letter-spacing: 0;
 }
@@ -568,23 +571,36 @@ span.highlight {
   background: var(--highlight-bg);
   border: 1px solid var(--pub-highlight-border);
   border-radius: 6px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
+.publication-highlight:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.07);
+}
+
+/* Fixed-height card frame so figures of any aspect ratio line up into a
+   tidy uniform rail down the left column. */
 .publication-media {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 118px;
-  background: transparent;
+  box-sizing: border-box;
+  height: 156px;
+  padding: 10px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   overflow: hidden;
 }
 
 .publication-media img {
   display: block;
   box-sizing: border-box;
-  width: 100%;
+  width: auto;
   height: auto;
-  max-height: 150px;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
   /* --img-chip is transparent in light mode, white in dark, so dark
      line-art on transparent figures stays legible. */
@@ -776,17 +792,15 @@ section {
     grid-template-columns: 104px minmax(0, 1fr);
   }
 
+  /* Keep the compact mobile thumbnails but with the same uniform card frame
+     as desktop, just shorter and with tighter padding. */
   .publication-media {
-    min-height: 0;
-    justify-content: flex-start;
+    height: 84px;
+    padding: 6px;
   }
 
-  .publication-media img {
-    max-height: 88px;
-  }
-
-  .publication-highlight .publication-media img {
-    max-height: 104px;
+  .publication-highlight .publication-media {
+    height: 100px;
   }
 
   /* Collapse author lists to the lead authors + a "show all" toggle */

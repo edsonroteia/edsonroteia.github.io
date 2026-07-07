@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    /* Accent-filled tile with the serif "EA" monogram, echoing the site's
+       Source Serif Pro headings. Colors flip for dark browser chrome so the
+       mark keeps contrast either way. */
+    .tile { fill: #f09228; }
+    .mono { fill: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #f5a03f; }
+      .mono { fill: #14161a; }
+    }
+  </style>
+  <rect class="tile" x="1" y="1" width="30" height="30" rx="7"/>
+  <text class="mono" x="16" y="22.5" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="16" font-weight="600" letter-spacing="-0.5">EA</text>
+</svg>
