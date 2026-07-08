@@ -481,6 +481,13 @@ span.highlight {
   min-width: 0;
 }
 
+.inline-logo {
+  height: 0.85em;
+  width: auto;
+  vertical-align: -0.05em;
+  margin: 0 0.15em;
+}
+
 .text-button {
   display: inline-flex;
   align-items: center;
