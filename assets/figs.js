@@ -6,7 +6,7 @@
  * One viewBox width (560) for every figure, so type sizes match from paper to paper.
  * Colours are CSS variables (--f-*), so the figures follow the light and dark themes. */
 window.FIGS = (() => {
-  const IMG = window.FIGS_IMG || '../images/figs/';
+  const IMG = window.FIGS_IMG || 'images/figs/';
   const C = {
     ink: 'var(--ink)', text: 'var(--f-text)', mute: 'var(--mute)', line: 'var(--line)', card: 'var(--f-card)',
     fill: 'var(--f-fill)', blue: 'var(--blue)', soft: 'var(--f-soft)', arrow: 'var(--f-arrow)',

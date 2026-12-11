@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Snapshot the public profile data the header cards show, into options/profiles.js.
+"""Snapshot the public profile data the header cards show, into assets/profiles.js.
 
 Google Scholar has no API and can't be called from a browser, so its numbers come from
 this snapshot. GitHub and Bluesky are also fetched live by the page; the snapshot is
@@ -22,7 +22,7 @@ GITHUB = 'edsonroteia'
 BSKY = 'edsonroteia.bsky.social'
 # research repos only, in the order to break ties in stars
 REPOS = ['cav-mae-sync', 'tta-vid', 'AVRT', 'mmfm_website']
-OUT = pathlib.Path(__file__).resolve().parent.parent / 'options' / 'profiles.js'
+OUT = pathlib.Path(__file__).resolve().parent.parent / 'assets' / 'profiles.js'
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 
 

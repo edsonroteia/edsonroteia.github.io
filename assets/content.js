@@ -20,9 +20,9 @@ window.SITE = {
     'Before this I did my Master’s at <a href="https://ufmg.br/" data-card="ufmg">UFMG</a> with ' +
     '<a href="https://homepages.dcc.ufmg.br/~erickson/" data-card="erickson">Erickson Nascimento</a>, on video summarization.',
   now: { text: 'Research Scientist Intern at Meta, RL Audio team', href: 'https://about.meta.com/' },
-  photo: '../images/profile_pic_bright.jpeg',
+  photo: 'images/profile_pic_bright.jpeg',
   links: [
-    { k: 'CV', card: 'cv', href: '../data/Edson_CV.pdf', handle: 'PDF' },
+    { k: 'CV', card: 'cv', href: 'data/Edson_CV.pdf', handle: 'PDF' },
     { k: 'Scholar', card: 'scholar', href: 'https://scholar.google.com/citations?hl=en&user=tHOHQ7IAAAAJ', handle: 'Google Scholar' },
     { k: 'GitHub', card: 'github', href: 'https://github.com/edsonroteia/', handle: '@edsonroteia' },
     { k: 'LinkedIn', card: 'linkedin', href: 'https://www.linkedin.com/in/edsonroteia/', handle: 'in/edsonroteia' },
@@ -53,68 +53,68 @@ window.SITE = {
   // scene: the line-art drawing that appears on hover (names from js/scenes.js)
   pubs: [
     {
-      id: 'avrt', short: 'AVRT', year: 2026, venue: 'arXiv', star: true, topic: 'Reasoning', scene: 'reason', img: '../images/avrt.webp',
+      id: 'avrt', short: 'AVRT', year: 2026, venue: 'arXiv', star: true, topic: 'Reasoning', scene: 'reason', img: 'images/avrt.webp',
       title: 'Audio-Visual Reasoning Transfer through Single-Modality Teachers',
       blurb: 'Merging reasoning from single-modality teachers',
       authors: '<b>Edson Araujo</b>, Saurabhchand Bhati, M. Jehanzeb Mirza, Brian Kingsbury, Samuel Thomas, Rogerio Feris, James R. Glass, Hilde Kuehne',
       href: 'https://edsonroteia.github.io/AVRT/',
-      links: [['Project', 'https://edsonroteia.github.io/AVRT/'], ['arXiv', 'https://arxiv.org/abs/2604.16617'], ['BibTeX', '../data/avrt.bib']],
+      links: [['Project', 'https://edsonroteia.github.io/AVRT/'], ['arXiv', 'https://arxiv.org/abs/2604.16617'], ['BibTeX', 'data/avrt.bib']],
     },
     {
-      id: 'ttavid', short: 'TTA-Vid', year: 2026, venue: 'arXiv', star: true, topic: 'Reasoning', scene: 'video', img: '../images/ttavid.webp',
+      id: 'ttavid', short: 'TTA-Vid', year: 2026, venue: 'arXiv', star: true, topic: 'Reasoning', scene: 'video', img: 'images/ttavid.webp',
       title: 'Generalized Test-Time Adaptation for Video Reasoning',
       blurb: 'Video reasoning that adapts at test time',
       authors: 'Soumya Shamarao Jahagirdar*, <b>Edson Araujo</b>*, Anna Kukleva, M. Jehanzeb Mirza, Saurabhchand Bhati, Samuel Thomas, Brian Kingsbury, Rogerio Feris, James R. Glass, Hilde Kuehne',
       href: 'https://edsonroteia.github.io/tta-vid/',
-      links: [['Project', 'https://edsonroteia.github.io/tta-vid/'], ['arXiv', 'https://arxiv.org/abs/2604.00696'], ['BibTeX', '../data/ttavid.bib']],
+      links: [['Project', 'https://edsonroteia.github.io/tta-vid/'], ['arXiv', 'https://arxiv.org/abs/2604.00696'], ['BibTeX', 'data/ttavid.bib']],
     },
     {
-      id: 'omnir1', short: 'Omni-R1', year: 2025, venue: 'ASRU', star: false, topic: 'Reasoning', scene: 'reason', img: '../images/Omni-R1.webp',
+      id: 'omnir1', short: 'Omni-R1', year: 2025, venue: 'ASRU', star: false, topic: 'Reasoning', scene: 'reason', img: 'images/Omni-R1.webp',
       title: 'Do You Really Need Audio to Fine-Tune Your Audio LLM?',
       blurb: 'GRPO for audio LLMs, with a text-only twist',
       authors: 'Andrew Rouditchenko, Saurabhchand Bhati, <b>Edson Araujo</b>, Samuel Thomas, Hilde Kuehne, Rogerio Feris, James Glass',
       href: 'https://arxiv.org/abs/2505.09439',
-      links: [['arXiv', 'https://arxiv.org/abs/2505.09439'], ['BibTeX', '../data/omnir1.bib']],
+      links: [['arXiv', 'https://arxiv.org/abs/2505.09439'], ['BibTeX', 'data/omnir1.bib']],
     },
     {
-      id: 'cavmae', short: 'CAV-MAE Sync', year: 2025, venue: 'CVPR', star: true, topic: 'Representations', scene: 'shared', img: '../images/cavmaesync-removebg-preview.webp',
+      id: 'cavmae', short: 'CAV-MAE Sync', year: 2025, venue: 'CVPR', star: true, topic: 'Representations', scene: 'shared', img: 'images/cavmaesync-removebg-preview.webp',
       title: 'Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment',
       blurb: 'Aligning sound and vision at a fine temporal scale',
       authors: '<b>Edson Araujo</b>, Andrew Rouditchenko, Yuan Gong, Saurabhchand Bhati, Samuel Thomas, Brian Kingsbury, Leonid Karlinsky, Rogerio Feris, James R. Glass, Hilde Kuehne',
       href: 'https://edsonroteia.github.io/cav-mae-sync/',
-      links: [['Project', 'https://edsonroteia.github.io/cav-mae-sync/'], ['Code', 'https://github.com/edsonroteia/cav-mae-sync'], ['arXiv', 'https://arxiv.org/abs/2505.01237'], ['BibTeX', '../data/cavmaesync.bib']],
+      links: [['Project', 'https://edsonroteia.github.io/cav-mae-sync/'], ['Code', 'https://github.com/edsonroteia/cav-mae-sync'], ['arXiv', 'https://arxiv.org/abs/2505.01237'], ['BibTeX', 'data/cavmaesync.bib']],
     },
     {
-      id: 'tpami', short: 'Text-Driven Acceleration', year: 2023, venue: 'TPAMI', star: false, topic: 'Summarization', scene: 'summ', img: '../images/vdan+.webp',
+      id: 'tpami', short: 'Text-Driven Acceleration', year: 2023, venue: 'TPAMI', star: false, topic: 'Summarization', scene: 'summ', img: 'images/vdan+.webp',
       title: 'Text-Driven Video Acceleration: A Weakly-Supervised Reinforcement Learning Method',
       blurb: 'Text-guided video fast-forwarding',
       authors: 'Washington Ramos, Michel Silva, <b>Edson Araujo</b>, Victor Moura, Keller Oliveira, Leandro Soriano Marcolino',
       href: 'https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/tpami2023',
-      links: [['Project', 'https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/tpami2023'], ['Code', 'https://github.com/verlab/TextDrivenVideoAcceleration_TPAMI_2022'], ['arXiv', 'https://arxiv.org/abs/2203.15778'], ['BibTeX', '../data/tpami2023.bib']],
+      links: [['Project', 'https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/tpami2023'], ['Code', 'https://github.com/verlab/TextDrivenVideoAcceleration_TPAMI_2022'], ['arXiv', 'https://arxiv.org/abs/2203.15778'], ['BibTeX', 'data/tpami2023.bib']],
     },
     {
-      id: 'cvpr20', short: 'Straight to the Point', year: 2020, venue: 'CVPR', star: false, topic: 'Summarization', scene: 'summ', img: '../images/vdan.webp',
+      id: 'cvpr20', short: 'Straight to the Point', year: 2020, venue: 'CVPR', star: false, topic: 'Summarization', scene: 'summ', img: 'images/vdan.webp',
       title: 'Fast-Forwarding Videos via Reinforcement Learning Using Textual Data',
       blurb: 'RL that skips what the text doesn’t need',
       authors: 'Washington Ramos, Michel Silva, <b>Edson Araujo</b>, Leandro Soriano Marcolino, Erickson Nascimento',
       href: 'https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/cvpr2020',
-      links: [['Project', 'https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/cvpr2020'], ['Code', 'https://github.com/verlab/StraightToThePoint_CVPR_2020'], ['arXiv', 'http://arxiv.org/abs/2003.14229'], ['BibTeX', '../data/cvpr2020.bib']],
+      links: [['Project', 'https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/cvpr2020'], ['Code', 'https://github.com/verlab/StraightToThePoint_CVPR_2020'], ['arXiv', 'http://arxiv.org/abs/2003.14229'], ['BibTeX', 'data/cvpr2020.bib']],
     },
     {
-      id: 'wacv20', short: 'Personalized Fast-Forward', year: 2020, venue: 'WACV', star: false, topic: 'Summarization', scene: 'skim', img: '../images/wacv2020.webp',
+      id: 'wacv20', short: 'Personalized Fast-Forward', year: 2020, venue: 'WACV', star: false, topic: 'Summarization', scene: 'skim', img: 'images/wacv2020.webp',
       title: 'Personalizing Fast-Forward Videos Based on Visual and Textual Features from Social Network',
       blurb: 'Skimming first-person video by your interests',
       authors: 'Washington Ramos, Michel Silva, <b>Edson Araujo</b>, Alan Neves, Erickson Nascimento',
       href: 'https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/',
-      links: [['Project', 'https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/'], ['arXiv', 'https://arxiv.org/abs/1912.12655'], ['BibTeX', '../data/wacv2020.bib']],
+      links: [['Project', 'https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/'], ['arXiv', 'https://arxiv.org/abs/1912.12655'], ['BibTeX', 'data/wacv2020.bib']],
     },
     {
-      id: 'iros19', short: 'Auditory Annoyance', year: 2019, venue: 'IROS', star: false, topic: 'Driving', scene: 'drive', img: '../images/iros.webp',
+      id: 'iros19', short: 'Auditory Annoyance', year: 2019, venue: 'IROS', star: false, topic: 'Driving', scene: 'drive', img: 'images/iros.webp',
       title: 'On Modeling the Effects of Auditory Annoyance on Driving Style and Passenger Comfort',
       blurb: 'Reading driver annoyance from how a car moves',
       authors: '<b>Edson Araujo</b>, Michal Gregor, Isabella Huang, Erickson R. Nascimento, Ruzena Bajcsy',
       href: 'https://ieeexplore.ieee.org/document/8967520',
-      links: [['Paper', 'https://ieeexplore.ieee.org/document/8967520'], ['BibTeX', '../data/iros2019.bib']],
+      links: [['Paper', 'https://ieeexplore.ieee.org/document/8967520'], ['BibTeX', 'data/iros2019.bib']],
     },
   ],
 
@@ -138,19 +138,19 @@ window.SITE = {
 // homepage, written from what those pages say (fetched Dec 2026). kind: person | place
 SITE.cards = {
   hilde: {
-    kind: 'person', photo: '../images/people/hilde.webp', name: 'Hilde Kuehne', domain: 'hildekuehne.github.io', href: 'https://hildekuehne.github.io/',
+    kind: 'person', photo: 'images/people/hilde.webp', name: 'Hilde Kuehne', domain: 'hildekuehne.github.io', href: 'https://hildekuehne.github.io/',
     role: 'CVML Group, Tübingen AI Center, University of Tübingen · MIT-IBM Watson AI Lab',
     about: 'Leads the Computer Vision and Machine Learning group. Recent work on video LLMs, vision-language models and multimodal learning.',
     tag: 'PhD advisor',
   },
   glass: {
-    kind: 'person', photo: '../images/people/glass.webp', name: 'Jim Glass', domain: 'csail.mit.edu', href: 'https://www.csail.mit.edu/person/jim-glass',
+    kind: 'person', photo: 'images/people/glass.webp', name: 'Jim Glass', domain: 'csail.mit.edu', href: 'https://www.csail.mit.edu/person/jim-glass',
     role: 'Senior Research Scientist, MIT CSAIL',
     about: 'Leads the Spoken Language Systems Group. Works on self-supervised speech and language learning and cross-modal learning between audio, speech and vision.',
     tag: 'PhD co-advisor',
   },
   erickson: {
-    kind: 'person', photo: '../images/people/erickson.webp', name: 'Erickson R. Nascimento', domain: 'homepages.dcc.ufmg.br', href: 'https://homepages.dcc.ufmg.br/~erickson/',
+    kind: 'person', photo: 'images/people/erickson.webp', name: 'Erickson R. Nascimento', domain: 'homepages.dcc.ufmg.br', href: 'https://homepages.dcc.ufmg.br/~erickson/',
     role: 'Department of Computer Science, UFMG, Brazil',
     about: 'Member of the Computer Vision and Robotics group (VeRLab). Works on local features, image matching and video understanding.',
     tag: 'M.Sc. advisor',
@@ -193,7 +193,7 @@ SITE.cards = {
   },
 
   // the profile links in the header (rendered from profiles.js, see cards.js)
-  cv: { kind: 'cv', domain: 'Edson_CV.pdf', href: '../data/Edson_CV.pdf', page: '../images/papers/cv.webp', pages: 3, updated: '2025-06-18' },
+  cv: { kind: 'cv', domain: 'Edson_CV.pdf', href: 'data/Edson_CV.pdf', page: 'images/papers/cv.webp', pages: 3, updated: '2025-06-18' },
   scholar: { kind: 'scholar', domain: 'scholar.google.com', href: 'https://scholar.google.com/citations?hl=en&user=tHOHQ7IAAAAJ' },
   github: { kind: 'github', domain: 'github.com/edsonroteia', href: 'https://github.com/edsonroteia/' },
   x: { kind: 'x', domain: 'x.com', handle: 'edsonroteia', href: 'https://twitter.com/edsonroteia',
@@ -210,12 +210,12 @@ SITE.repos = ['cav-mae-sync', 'tta-vid', 'AVRT', 'mmfm_website'];
 // First page of each paper (page 1 of the PDF, rendered to images/papers/<id>.webp) and the PDF it links to.
 // IROS 2019 is closed-access (IEEE), so it gets a typeset title page instead of a rendering.
 const PDF = {
-  avrt: '../data/avrt.pdf', ttavid: '../data/ttavid.pdf', omnir1: 'https://arxiv.org/pdf/2505.09439', cavmae: 'https://arxiv.org/pdf/2505.01237',
+  avrt: 'data/avrt.pdf', ttavid: 'data/ttavid.pdf', omnir1: 'https://arxiv.org/pdf/2505.09439', cavmae: 'https://arxiv.org/pdf/2505.01237',
   tpami: 'https://arxiv.org/pdf/2203.15778', cvpr20: 'https://arxiv.org/pdf/2003.14229', wacv20: 'https://arxiv.org/pdf/1912.12655',
 };
 SITE.pubs.forEach((p) => {
   p.pdf = PDF[p.id] || p.href;
-  p.page = PDF[p.id] ? `../images/papers/${p.id}.webp` : null;
+  p.page = PDF[p.id] ? `images/papers/${p.id}.webp` : null;
   p.full = ['avrt', 'ttavid', 'omnir1', 'cavmae'].includes(p.id) ? `${p.short}: ${p.title}` : p.title;
   p.lower = /^[A-Z][a-z]/.test(p.blurb) ? p.blurb[0].toLowerCase() + p.blurb.slice(1) : p.blurb;
 });

@@ -18,12 +18,14 @@ References:
 - https://developers.cloudflare.com/web-analytics/get-started/
 - https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/
 
-## Illustrations and interactions
+## How the homepage is built
 
-The animated line-art figures (the cover cube and the research trajectory) are drawn by a small 3D-to-SVG engine shared with my research slides: 3D points, a camera, a perspective projection, and a frame clock that redraws each visible figure. The source is in `src/` and compiles to the static bundle `js/scenes.js`, which is committed so GitHub Pages needs no build step. After editing `src/`, rebuild with:
+`index.html` is a static page that renders itself from a few plain scripts in `assets/`; there is no build step.
 
-```sh
-bun build src/scenes.tsx --outfile js/scenes.js --minify --target browser --production
-```
+- `assets/content.js`: all the text (bio, news, papers, roles, links). Edit this to update the page.
+- `assets/figs.js`: the method figure for each paper, drawn as SVG.
+- `assets/cards.js`: the pop-up cards for people, places and the profile links (CV, Scholar, GitHub, LinkedIn, X, Bluesky, email). GitHub and Bluesky are fetched live; the rest comes from a snapshot.
+- `assets/profiles.js`: that snapshot. Refresh it with `python3 scripts/update-profiles.py`.
+- `assets/base.css`: fonts and shared base styles; the page's own styles are inline in `index.html`.
 
-`js/site.js` holds the page interactions (sticky header progress, section highlighting, scroll reveals, the trajectory explorer and the publication filters). Figures only animate while on screen, and motion is turned off when the visitor prefers reduced motion.
+`images/papers/` holds the first page of each paper (shown on hover) and `images/figs/` the photos used inside the method figures. Motion is turned off when the visitor prefers reduced motion.
