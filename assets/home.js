@@ -46,8 +46,8 @@ app.innerHTML = `
   <section class="papers">
     <h2>Papers</h2>
     <div class="margin-note">
-      ${paperHint}
       ${overviewButton}
+      ${paperHint}
     </div>
     <div id="papers">
       ${S.pubs.map((p, i) => `
