@@ -35,7 +35,7 @@ The DeCoDe illustration uses the four pose images and the three example logits f
 
 ## Opening view and previews
 
-The homepage opens with the research overview, unless a link selects a paper. Hovering over a name opens a profile. Hovering over a paper or focusing it with the keyboard opens its method. The Overview button brings the research topics back. Escape closes the active view. On smaller screens the overview and papers expand inline.
+The homepage starts with a centered profile and paper list. Select **Research overview** or pause over a paper to move the list left and open a preview alongside it. Keyboard focus on a paper also opens its method. Links that select a paper open directly in this view. The **Overview** button shows the research topics, and the close button or Escape returns to the centered page. On smaller screens the overview and papers expand inline. Hovering over a name opens a profile.
 
 The overview introduction lives in `SITE.research` in `assets/content.js`. The illustration reuses the example frames from AVRT and a schematic waveform.
 

@@ -16,7 +16,7 @@ const svg = (body) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 const arrow = svg('<path d="M4 12h16m-7-7 7 7-7 7"/>');
 const expand = svg('<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>');
 const overviewButton = `<button type="button" class="overview-toggle" aria-expanded="false" aria-controls="research-overview">
-  Research overview ${svg('<path d="M5 12h14M12 5v14"/>')}
+  Research overview <span aria-hidden="true">Expand</span>${svg('<path d="M5 12h14M12 5v14"/>')}
 </button>`;
 const paperHint = `<div class="hint" aria-hidden="true">
   ${arrow}<span>Hover over a <b>paper</b> to see how it works</span>
@@ -47,7 +47,7 @@ app.innerHTML = `
     <h2>Papers</h2>
     <div class="margin-note">
       ${overviewButton}
-      ${paperHint}
+      <div class="hint" aria-hidden="true">${arrow}<span>Hover to preview a paper</span></div>
     </div>
     <div id="papers">
       ${S.pubs.map((p, i) => `
@@ -146,7 +146,7 @@ const topicRow = ({id, title, question, sketch}) => {
   </button>`;
 };
 stage.innerHTML = `
-  <div class="overview" id="research-overview">
+  <div class="overview" id="research-overview" hidden>
     <header class="tools">
       <h2>Research overview</h2>
       <button type="button" class="tool close-overview" aria-label="Close research overview">${svg('<path d="M5 5l14 14m0-14L5 19"/>')}</button>
@@ -163,13 +163,12 @@ stage.innerHTML = `
       <button type="button" class="tool prev" aria-label="Previous paper">${arrow}</button>
       <button type="button" class="tool next" aria-label="Next paper">${arrow}</button>
       <button type="button" class="tool enlarge" aria-label="Enlarge figure">${expand}</button>
+      <button type="button" class="tool close-paper" aria-label="Close paper preview">${svg('<path d="M5 5l14 14m0-14L5 19"/>')}</button>
     </header>
     <div id="art"></div>
     <div class="details" aria-live="polite" aria-atomic="true"></div>
   </div>`;
 const overview = stage.querySelector('.overview');
-// A direct link to a paper takes priority over the default overview.
-overview.hidden = current >= 0;
 const inlineResearch = app.querySelector('.inline-research');
 const openers = [...app.querySelectorAll('.overview-toggle')];
 const board = stage.querySelector('.board');
@@ -231,6 +230,7 @@ openers.forEach(button => button.onclick = () => {
   else setOverview(overview.hidden);
 });
 overview.querySelector('.close-overview').onclick = reset;
+stage.querySelector('.close-paper').onclick = reset;
 stage.querySelector('.back').onclick = openOverview;
 stage.querySelector('.prev').onclick = () => show((current + count - 1) % count);
 stage.querySelector('.next').onclick = () => show((current + 1) % count);
@@ -279,14 +279,17 @@ function layout() {
   }
 }
 rows.forEach((row,i) => {
-  // Wait for intentional movement. A parked pointer at page load or while
-  // scrolling shouldn't replace the overview. Allow quick crossings to links.
+  // Give the first hover time to settle before moving the list. Once open,
+  // keep the selection as the row slides away, and switch papers quickly.
   row.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse' || !wide.matches || viewer.open || i === current || pendingHover) return;
-    pendingHover = setTimeout(() => show(i), 70);
+    if (e.pointerType !== 'mouse' || e.buttons || !wide.matches || viewer.open || i === current || pendingHover) return;
+    pendingHover = setTimeout(() => show(i), overview.hidden && board.hidden ? 200 : 70);
   });
   row.addEventListener('pointerleave', cancelHover);
-  row.addEventListener('focus', () => show(i));
+  row.addEventListener('pointerdown', cancelHover);
+  row.addEventListener('focus', () => {
+    if (row.matches(':focus-visible')) show(i);
+  });
   row.addEventListener('keydown', e => {
     if (e.key === ' ' && !wide.matches) { e.preventDefault(); row.click(); }
     if (e.key === 'ArrowRight' && wide.matches && !e.altKey && !e.metaKey) {
