@@ -12,9 +12,9 @@ window.FIGS = (() => {
     fill: 'var(--f-fill)', blue: 'var(--blue)', soft: 'var(--f-soft)', arrow: 'var(--f-arrow)',
     gray: 'var(--f-gray)', gray2: 'var(--f-gray-2)', bg: 'var(--bg)',
   };
-  const SZ = { label: 13.5, sub: 10.5, note: 11, caps: 9.5, mono: 9.5 };
+  const SZ = { label: 14, sub: 11.5, note: 12, caps: 10.5, mono: 10 };
   const MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace';
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   // build order: every g() is one step of the reveal
   let I = 0;
@@ -24,16 +24,17 @@ window.FIGS = (() => {
   const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
   /* ── type ── */
+  // Explicit baselines keep mixed text and nested tspans aligned in Safari and Chrome.
   const text = (x, y, s, o = {}) => {
     const size = o.size ?? SZ.label, lines = String(s).split('\n'), lh = size * 1.3, y0 = y - ((lines.length - 1) * lh) / 2;
-    return `<text x="${x}" y="${r1(y0)}" text-anchor="${o.anchor ?? 'middle'}" dominant-baseline="central"${o.rot ? ` transform="rotate(${o.rot} ${x} ${y})"` : ''} style="${st({
+    return `<text x="${x}" y="${r1(y0 + size * .34)}" text-anchor="${o.anchor ?? 'middle'}"${o.rot ? ` transform="rotate(${o.rot} ${x} ${y})"` : ''} style="${st({
       'font-size': size + 'px', 'font-weight': o.weight ?? 400, fill: o.fill ?? C.ink, 'letter-spacing': o.ls, 'font-family': o.mono ? MONO : null })}">${
       lines.map((l, k) => `<tspan x="${x}" dy="${k ? r1(lh) : 0}">${l}</tspan>`).join('')}</text>`;
   };
   const caps = (x, y, s, fill = C.mute, anchor = 'start') => text(x, y, s.toUpperCase(), { size: SZ.caps, weight: 600, ls: '.12em', fill, anchor });
   const note = (x, y, s, o = {}) => text(x, y, s, { size: SZ.note, fill: C.mute, anchor: 'start', ...o });
   // a line of mixed text: [text, kind] with kind '' | 'mono' | 'ink' | 'blue' | 'b'
-  const rich = (x, y, parts, size = SZ.note) => `<text x="${x}" y="${y}" dominant-baseline="central" style="font-size:${size}px;fill:${C.text}">${parts.map(([t, k = '']) =>
+  const rich = (x, y, parts, size = SZ.note) => `<text x="${x}" y="${r1(y + size * .34)}" style="font-size:${size}px;fill:${C.text}">${parts.map(([t, k = '']) =>
     k === 'mono' ? `<tspan style="font-family:${MONO};font-size:${SZ.mono}px;fill:${C.mute}">${t.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</tspan>`
     : k === 'blue' ? `<tspan style="fill:${C.blue};font-weight:600">${t}</tspan>`
     : k === 'ink' ? `<tspan style="fill:${C.ink};font-weight:600">${t}</tspan>`
@@ -84,10 +85,12 @@ window.FIGS = (() => {
     const c = o.c ?? C.arrow, n = pts.length, [xa, ya] = pts[n - 2], [xb, yb] = pts[n - 1];
     const a = Math.atan2(yb - ya, xb - xa), L = 7, W = 3.4, bx = xb - L * Math.cos(a), by = yb - L * Math.sin(a);
     const body = pts.slice(0, n - 1).concat([[bx, by]]);
-    return `<path class="${o.dash ? 'f-ard' : 'f-ar'}" pathLength="1" d="${route(body)}" style="${st({ fill: 'none', stroke: c, 'stroke-width': o.sw ?? 1.3, 'stroke-dasharray': o.dash, 'stroke-linejoin': 'round' })}"/>`
+    // Normalise only animated strokes. Dashed feedback paths use SVG units.
+    const attrs = o.dash ? 'class="f-ard"' : 'class="f-ar" pathLength="1"';
+    return `<path ${attrs} d="${route(body)}" style="${st({ fill: 'none', stroke: c, 'stroke-width': o.sw ?? 1.5, 'stroke-dasharray': o.dash, 'stroke-linejoin': 'round' })}"/>`
       + `<polygon class="f-hd" points="${r1(xb)},${r1(yb)} ${r1(bx + W * Math.sin(a))},${r1(by - W * Math.cos(a))} ${r1(bx - W * Math.sin(a))},${r1(by + W * Math.cos(a))}" style="fill:${c}"/>`;
   };
-  const line = (pts, o = {}) => `<path d="${route(pts)}" style="${st({ fill: 'none', stroke: o.c ?? C.arrow, 'stroke-width': o.sw ?? 1.3, 'stroke-dasharray': o.dash, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' })}"/>`;
+  const line = (pts, o = {}) => `<path d="${route(pts)}" style="${st({ fill: 'none', stroke: o.c ?? C.arrow, 'stroke-width': o.sw ?? 1.5, 'stroke-dasharray': o.dash, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' })}"/>`;
 
   /* ── media ── */
   const img = (src, x, y, w, h) => `<image href="${IMG + src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`
@@ -130,7 +133,7 @@ window.FIGS = (() => {
     s += g(arrow([[118, 76], [138, 76]]) + vt.s + rect(142, 48, 180, 56, 'gray', { rx: 3 })
       + rich(152, 62, [['<think>', 'mono'], [' Scuba gear and a']])
       + rich(152, 76, [['mask, coral all around.']])
-      + rich(152, 90, [['</think>', 'mono'], [' Answer: B']]));
+      + rich(152, 90, [['</think>', 'mono'], [' B · diving']]));
     const at = tag(142, 138, 'Audio reasoning teacher', 'tagblue', 12.5, 180);
     s += g(arrow([[118, 194], [138, 194]]) + at.s + rect(142, 166, 180, 56, 'soft', { rx: 3 })
       + rich(152, 180, [['<plan>', 'mono'], [' Identify the sound.']])
@@ -141,9 +144,9 @@ window.FIGS = (() => {
       + rect(352, 48, 36, 174, 'ink', { rx: 4 }) + text(370, 135, 'LLM merger · text only', { size: 12, weight: 600, rot: -90 }));
     s += g(arrow([[392, 135], [414, 135]]) + caps(418, 84, 'Audio-visual trace') + rect(418, 95, 142, 80, 'ink', { sw: 1.2, rx: 3 })
       + rich(428, 112.5, [['Bubbling water', 'blue'], [' in the']])
-      + rich(428, 127.5, [['audio; '], ['scuba gear', 'ink'], [' in']])
-      + rich(428, 142.5, [['the video. Both say']])
-      + rich(428, 157.5, [['diving. '], ['Answer: B', 'b']]));
+      + rich(428, 127.5, [['audio, '], ['scuba gear', 'ink'], [' in']])
+      + rich(428, 142.5, [['the video. They’re']])
+      + rich(428, 157.5, [['diving. ', 'b'], ['Answer B']]));
 
     s += g(arrow([[489, 179], [489, 236], [202, 236], [202, 248]]) + caps(0, 268, 'Train') + box(142, 252, 120, 32, 'SFT · cold start', 'plain', { size: 12.5, weight: 500, rx: 3 }));
     s += g(arrow([[266, 268], [288, 268]]) + box(292, 252, 90, 32, 'GRPO', 'plain', { size: 12.5, weight: 500, rx: 3 }));
@@ -161,10 +164,10 @@ window.FIGS = (() => {
     s += g(Y.map((y) => arrow([[118, y], [148, y]])).join('') + box(152, 24, 120, 106, 'Video LLM', 'ink', { sub: 'step-by-step', size: 15 }));
     s += g(Y.map((y) => arrow([[276, y], [302, y]])).join('') + chip(306, 22, 'B', true) + chip(306, 62, 'B', true) + chip(306, 102, 'D', false));
     s += g(line([[340, 37], [352, 37], [352, 117], [340, 117]], { c: C.line }) + line([[340, 77], [352, 77]], { c: C.line }) + arrow([[352, 77], [368, 77]])
-      + box(372, 61, 100, 32, 'majority: B', 'soft', { size: 13, rx: 3 }) + note(372, 108, 'reward = agrees') + note(372, 122, 'with the majority'));
+      + box(372, 61, 100, 32, 'majority: B', 'soft', { size: 13, rx: 3 }) + note(372, 108, 'reward for matching') + note(372, 122, 'the majority'));
     s += g(arrow([[476, 77], [520, 77], [520, 186]]) + rect(0, 190, 560, 46, 'plain', { rx: 3 })
       + text(16, 206, 'Update at test time', { size: SZ.label, weight: 600, anchor: 'start' })
-      + note(16, 223, 'the majority answer is the pseudo-label · no ground truth needed'));
+      + note(16, 223, 'The majority answer supplies a training label. No annotation is needed.'));
     s += g(arrow([[212, 190], [212, 134]], { c: C.blue }) + arrow([[56, 190], [56, 134]], { c: C.blue })
       + text(220, 162, 'update', { size: SZ.note, weight: 600, fill: C.blue, anchor: 'start' }) + text(64, 162, 'update', { size: SZ.note, weight: 600, fill: C.blue, anchor: 'start' }));
     return svg(240, s, 'TTA-Vid: a frame sampler feeds subsets of frames to a video LLM; the majority answer becomes the reward that updates the model and the sampler at test time, without labels');
@@ -185,7 +188,7 @@ window.FIGS = (() => {
     s += g(box(0, 218, 330, 34, 'advantage = (r − mean) / std', 'gray', { size: 13, weight: 400, rx: 3 }));
     s += g(arrow([[334, 235], [372, 235], [372, 107], [334, 107]], { c: C.blue, sw: 1.4 })
       + text(384, 160, 'update', { size: SZ.label, weight: 600, fill: C.blue, anchor: 'start' })
-      + note(384, 179, 'GRPO: the group is its') + note(384, 194, 'own baseline, no critic'));
+      + note(384, 179, 'The group is its') + note(384, 194, 'own baseline in GRPO.'));
     return svg(256, s, 'Omni-R1: Qwen2.5-Omni answers each audio question several times; rewards are normalised within the group and the model is updated with GRPO. Training on text-only questions also helps.');
   };
 
@@ -210,7 +213,7 @@ window.FIGS = (() => {
       m += rect(mx - 16, my + i * (c + gp) + 4, 11, 9, 'blue', { rx: 2 });
       for (let j = 0; j < 4; j++) m += `<rect x="${mx + j * (c + gp)}" y="${my + i * (c + gp)}" width="${c}" height="${c}" rx="2.5" style="fill:${i === j ? C.blue : C.card};stroke:${i === j ? C.blue : C.line};stroke-width:1"/>`;
     }
-    m += note(478, 56, 'frame ↔ audio') + note(478, 71, 'similarity');
+    m += note(478, 56, 'frame–audio') + note(478, 71, 'similarity');
     s += g(m + arrow([[424, 140], [424, 107]]));
     return svg(322, s, 'CAV-MAE Sync: video frames and the audio segment under each frame are encoded into one token per frame and per segment; the tokens feed a classifier and a frame-to-audio similarity for retrieval');
   };
@@ -230,7 +233,7 @@ window.FIGS = (() => {
       + caps(368, 92, 'Actions') + chip(368, 102, 'slower', false, 56, 32) + chip(430, 102, 'keep', false, 56, 32) + chip(492, 102, 'faster', true, 56, 32));
     s += g(box(176, 160, 120, 30, 'target speed-up', 'plain', { size: 12, weight: 400, rx: 3 }) + arrow([[300, 175], [336, 175], [336, 132], [352, 132]]));
     s += g(arrow([[458, 154], [458, 218]]) + cells(0, 222, 40, 11.08, 22, 3, (k) => ((k >= 6 && k <= 12) || (k >= 24 && k <= 30) ? C.blue : k % 4 === 0 ? C.ink : C.gray))
-      + caps(0, 258, 'Fast-forward video') + note(560, 258, 'slow where the document is shown', { anchor: 'end' }));
+      + caps(0, 258, 'Fast-forward video') + note(560, 258, 'slower when the action matches the text', { anchor: 'end' }));
     return svg(266, s, 'Text-driven video acceleration: VDAN+ embeds the document and the video in one space; the SAFFA agent, given a target speed-up, chooses to slow down, keep or speed up, producing the fast-forward video');
   };
 
@@ -288,17 +291,76 @@ window.FIGS = (() => {
     s += g(caps(0, 8, 'Recorded route') + grid);
     s += g(`<path d="${route([[244, 60], [476, 60]])}" style="fill:none;stroke:${C.blue};stroke-width:9;stroke-linecap:round;opacity:.28"/>` + text(360, 44, 'L1 · straight', { size: SZ.sub, weight: 600, fill: C.blue }));
     s += g(`<path class="f-ar" pathLength="1" d="${d}" style="fill:none;stroke:${C.ink};stroke-width:2.2;stroke-linejoin:round"/>`);
-    s += g(T.map(([x, y, dx, dy], k) => `<circle cx="${x + dx * 16}" cy="${y + dy * 16}" r="10" style="fill:${C.card};stroke:${C.ink};stroke-width:1.2"/>` + text(x + dx * 16, y + dy * 16, 'T' + (k + 1), { size: 8.5, weight: 600 })).join(''));
+    s += g(T.map(([x, y, dx, dy], k) => `<circle cx="${x + dx * 16}" cy="${y + dy * 16}" r="10" style="fill:${C.card};stroke:${C.ink};stroke-width:1.2"/>` + text(x + dx * 16, y + dy * 16, 'T' + (k + 1), { size: 9.5, weight: 600 })).join(''));
     const stop = (x, y, vert, l, lx, ly) => `<path d="M${vert ? x - 8 : x} ${vert ? y : y - 8} L${vert ? x + 8 : x} ${vert ? y : y + 8}" style="stroke:${C.blue};stroke-width:3.4;stroke-linecap:round"/>` + text(lx, ly, l, { size: SZ.sub, weight: 600, fill: C.blue });
     s += g(stop(290, 230, false, 'S1', 290, 248) + stop(500, 115, true, 'S2', 520, 115));
     s += g(`<circle cx="150" cy="230" r="5" style="fill:${C.blue}"/>` + note(150, 249, 'start · end', { anchor: 'middle', fill: C.blue, size: SZ.sub })
-      + (still ? '' : `<circle r="4.5" style="fill:${C.blue}"><animateMotion dur="16s" repeatCount="indefinite" path="${d}"/></circle>`));
+      + (still.matches ? '' : `<circle r="4.5" style="fill:${C.blue}"><animateMotion dur="16s" fill="freeze" path="${d}"/></circle>`));
     s += g(`<circle cx="6" cy="282" r="7" style="fill:${C.card};stroke:${C.ink};stroke-width:1.2"/>` + note(20, 282, 'turn', { size: SZ.sub })
       + `<path d="M70 282 H96" style="stroke:${C.blue};stroke-width:8;stroke-linecap:round;opacity:.28"/>` + note(104, 282, 'straight', { size: SZ.sub })
       + `<path d="M166 275 V289" style="stroke:${C.blue};stroke-width:3.4;stroke-linecap:round"/>` + note(176, 282, 'stop', { size: SZ.sub }));
     return svg(292, s, 'Auditory annoyance and driving style: the recorded drive followed one route, segmented into turns, a long straight and stops');
   };
 
-  const BY = { avrt, ttavid, omnir1, cavmae, tpami, cvpr20, wacv20, iros19 };
+  // DeCoDe, Fig. 1. One example per class, with the three illustrated
+  // “Yes” scores from the paper. These are logits, not probabilities.
+  const decode = () => {
+    I = 0;
+    const scores = [64.9, 89.3, 37.1], best = scores.indexOf(Math.max(...scores));
+    const ys = [56, 144, 232];
+    let s = g(caps(0, 90, 'Query image') + img('decode-query.jpg', 0, 104, 110, 80));
+    s += g(caps(154, 8, 'One per class') + ys.map((y, i) =>
+      img(`decode-${i + 1}.jpg`, 154, y - 28, 76, 56)
+      + note(192, y + 40, `Class ${i + 1}`, { anchor: 'middle', fill: C.text })
+    ).join(''));
+    s += g(line([[114, 144], [133, 144]]) + line([[133, 56], [133, 232]])
+      + ys.map(y => arrow([[133, y], [150, y]])).join(''));
+    s += g(ys.map(y => arrow([[234, y], [260, y]])).join('')
+      + rect(264, 28, 106, 232, 'ink')
+      + text(317, 124, 'Multimodal\nLLM', { size: 15, weight: 600 })
+      + note(317, 165, '“Same pose?”', { anchor: 'middle', size: 12, fill: C.text }));
+    s += g(caps(426, 8, '“Yes” logit', C.blue, 'middle') + ys.map((y, i) =>
+      arrow([[374, y], [396, y]]) + chip(400, y - 16, scores[i], i === best, 52, 32)
+    ).join(''));
+    s += g(line([[456, 56], [468, 56], [468, 232], [456, 232]])
+      + arrow([[456, 144], [484, 144]], { c: C.blue })
+      + caps(524, 114, 'Highest', C.mute, 'middle')
+      + box(488, 126, 72, 36, `Class ${best + 1}`, 'solid'));
+    return svg(280, s, 'DeCoDe compares the query with one example from each class. Class 2 gets the highest “Yes” logit (89.3). With several examples per class, the model averages their logits before choosing the highest-scoring class.');
+  };
+
+  // An annotated example from AVRT, Fig. 1. The audio is schematic, so
+  // the caption describes the clip as a whole rather than individual frames.
+  const overview = () => {
+    const cues = [
+      ['Scuba gear', 52, 31], ['Coral reef', 90, 37],
+      ['Diving mask', 54, 7], ['Hand gesture', 99, 31],
+    ];
+    let s = cues.map(([label, x, y], i) => {
+      const joint = Math.max(50, Math.min(87, x));
+      return `<g transform="translate(${i * 141} 0)">
+        ${text(68.5, 9, label, { size: 12.5, weight: 560 })}
+        <image href="${IMG}avrt-frame${i + 1}.jpg" y="36" width="137" height="68.5"/>
+        <path d="M68.5 20 V24 L${joint} 31 V36" fill="none" stroke="${C.arrow}" stroke-width="1.25"/>
+        <path d="M${joint} 36 L${x} ${36 + y}" fill="none" stroke="white" stroke-width="1.25"/>
+        <circle cx="${x}" cy="${36 + y}" r="3" fill="#17191f" stroke="white" stroke-width="1.6"/>
+      </g>`;
+    }).join('');
+    // Fine ruler and an envelope with a few distinct bursts.
+    for (let i = 0; i <= 80; i++) {
+      s += `<path d="M${7*i} 111 v${i % 20 === 0 ? 8 : i % 5 === 0 ? 5 : 2}" stroke="${i % 20 === 0 ? C.arrow : C.line}"/>`;
+    }
+    const peaks = [[11,5,.64],[24,3,.37],[41,7,.94],[58,4,.65],[70,4,.31],[93,8,.75],[103,4,.61],[123,5,1],[142,5,.49]];
+    for (let i = 0; i < 156; i++) {
+      const envelope = peaks.reduce((sum,[p,w,h]) => sum + h * Math.exp(-(((i-p)/w)**2)), .075);
+      const v = r1(1.6 + (9 + 17 * rnd(i)) * envelope);
+      s += `<path d="M${r1(1 + i * 3.6)} ${148-v} v${2*v}" stroke="${C.blue}" stroke-width="2.1" stroke-linecap="round"/>`;
+    }
+    s += `<path class="bracket" d="M0 182v7h169 M391 189h169v-7" stroke="${C.blue}" fill="none" stroke-width="1.1"/>`
+      + text(280, 189, 'Bubbling water and muffled speech', { size: 12.5, weight: 560, fill: C.blue });
+    return svg(199, s, 'Four frames from AVRT show a scuba diver gesturing near a coral reef. The illustrated waveform represents bubbling water and muffled speech.');
+  };
+
+  const BY = { overview, decode, avrt, ttavid, omnir1, cavmae, tpami, cvpr20, wacv20, iros19 };
   return (id) => (BY[id] ? BY[id]() : '');
 })();

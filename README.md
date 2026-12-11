@@ -26,6 +26,29 @@ References:
 - `assets/figs.js`: the method figure for each paper, drawn as SVG.
 - `assets/cards.js`: the pop-up cards for people, places and the profile links (CV, Scholar, GitHub, LinkedIn, X, Bluesky, email). GitHub and Bluesky are fetched live; the rest comes from a snapshot.
 - `assets/profiles.js`: that snapshot. Refresh it with `python3 scripts/update-profiles.py`.
-- `assets/base.css`: fonts and shared base styles; the page's own styles are inline in `index.html`.
+- `assets/home.js` renders the homepage and handles publication navigation, the enlarged figures and the theme switch.
+- `assets/base.css` defines local fonts and shared styles. The homepage and profile cards use `assets/home.css` and `assets/cards.css`.
 
-`images/papers/` holds the first page of each paper (shown on hover) and `images/figs/` the photos used inside the method figures. Motion is turned off when the visitor prefers reduced motion.
+`images/papers/` holds first-page previews for papers that have one. Other papers show a title and summary on hover. The method figures use photos and illustrations in `images/figs/`. Motion is turned off when the visitor prefers reduced motion.
+
+The DeCoDe illustration uses the four pose images and the three example logits from [Figure 1 of the paper](https://arxiv.org/pdf/2607.00125#page=2).
+
+## Opening view and previews
+
+The homepage opens with the research overview, unless a link selects a paper. Hovering over a name opens a profile. Hovering over a paper or focusing it with the keyboard opens its method. The Overview button brings the research topics back. Escape closes the active view. On smaller screens the overview and papers expand inline.
+
+The overview introduction lives in `SITE.research` in `assets/content.js`. The illustration reuses the example frames from AVRT and a schematic waveform.
+
+The previews use local files from `images/logos/` and the existing `images/meta-logo.svg`. The LinkedIn experience list shares the logo paths in `SITE.cards` with the individual previews. The source links below document the downloaded marks.
+
+| Organization | Source file |
+| --- | --- |
+| [University of Tübingen](https://github.com/uni-tuebingen) | [tuebingen.jpg](https://github.com/uni-tuebingen.png?size=160) |
+| [MIT-IBM Watson AI Lab](https://medium.com/@MITIBMLab) | [mit-ibm.png](https://miro.medium.com/v2/resize%3Afit%3A2400/2%2As38RpfFJoBRwNZDpCfMuMA.png) |
+| [UFMG](https://www.ufmg.br/) | [ufmg.png](https://open.ieee.org/wp-content/uploads/Universidade-Federal-de-Minas-Gerais-UFMG.png) |
+| [UC Berkeley](https://www.berkeley.edu/) | [berkeley.png](https://www.google.com/s2/favicons?domain=www.berkeley.edu&sz=128) |
+| [CVPR and MMFM](https://mmfm-workshop.github.io/) | [cvpr.svg](https://mmfm-workshop.github.io/public/assets/conference/cvpr-navbar-logo.svg) |
+| [ICLR](https://iclr.cc/) | [iclr.png](https://www.google.com/s2/favicons?domain=iclr.cc&sz=128) |
+| [IEEE ASRU 2025](https://2025.ieeeasru.org/) | [asru.png](https://confcats-siteplex.s3.us-east-1.amazonaws.com/asru25/thumbnail_asru25_logo_sample2_314501a8b2.png) |
+| [GitHub](https://github.com/logos) | [github.png](https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png) |
+| [Google Scholar](https://scholar.google.com/) | [scholar.png](https://www.google.com/s2/favicons?domain=scholar.google.com&sz=128) |

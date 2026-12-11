@@ -12,6 +12,7 @@ I did my Master's in Computer Science at [UFMG](https://ufmg.br/) under the supe
 
 ## News
 
+- **09.2026** Our paper [DeCoDe](https://link.springer.com/chapter/10.1007/978-3-032-37255-0_9) on few-shot image classification appeared at ECCV 2026.
 - **06.2026** Started as a Research Scientist Intern at [Meta](https://about.meta.com/) on the RL Audio team.
 - **05.2026** Accepted to the [CVPR 2026 Doctoral Consortium](https://cvpr.thecvf.com/Conferences/2026/CallForDoctoralConsortium)!
 - **04.2026** Recognized as a *'Top 200'* reviewer at [ICLR 2026](https://iclr.cc/).
@@ -25,7 +26,9 @@ I did my Master's in Computer Science at [UFMG](https://ufmg.br/) under the supe
 
 ## Research
 
-My research asks how models can reason jointly over what they see and what they hear. I study [audio-visual representation learning](https://edsonroteia.github.io/cav-mae-sync/), building self-supervised encoders that align sound and vision at a fine temporal scale. I extend this to [audio-visual reasoning with multimodal large language models](https://edsonroteia.github.io/AVRT/), so that a model can combine evidence from both modalities to answer questions. I also work on [test-time adaptation for video reasoning](https://edsonroteia.github.io/tta-vid/), adapting models to new videos without labels.
+I’m excited about multimodal learning, especially how vision, sound, and language interact. I study how those connections can guide self-supervised learning and help models understand and reason about what’s happening in a scene.
+
+In [audio-visual representation learning](https://edsonroteia.github.io/cav-mae-sync/), I build self-supervised encoders that align sound and vision at a fine temporal scale. I extend this to [audio-visual reasoning with multimodal large language models](https://edsonroteia.github.io/AVRT/), so that a model can combine evidence from both modalities to answer questions. With [DeCoDe](https://link.springer.com/chapter/10.1007/978-3-032-37255-0_9), we study how multimodal models learn to classify images from just a few examples. I also work on [test-time adaptation for video reasoning](https://edsonroteia.github.io/tta-vid/), adapting models to new videos without labels.
 
 ### Research trajectory
 
@@ -40,6 +43,12 @@ My research asks how models can reason jointly over what they see and what they 
 - Reviewer for CVPR, ICLR (recognized as a *'Top 200'* reviewer at ICLR 2026), and related venues.
 
 ## Selected Publications
+
+### Decompose, Compare, and Decide: Multimodal LLMs are Implicit Few-Shot Learners
+Yunhan Wang, Eshika Khandelwal, **Edson Araujo**, Walid Bousselham, Nina Shvetsova, Hilde Kuehne
+*ECCV 2026, pp. 157–174*
+[Springer](https://link.springer.com/chapter/10.1007/978-3-032-37255-0_9) | [Project](https://yunhanwang1105.github.io/publications/DeCoDe/) | [arXiv](https://arxiv.org/abs/2607.00125) | [Code](https://github.com/yunhanwang1105/DeCoDe) | [BibTeX](data/decode.bib)
+DeCoDe asks a multimodal language model whether each example belongs to the same class as the query. The class with the highest average “Yes” logit wins. The model needs no additional training.
 
 ### AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers
 **Edson Araujo**, Saurabhchand Bhati, M. Jehanzeb Mirza, Brian Kingsbury, Samuel Thomas, Rogerio Feris, James R. Glass, Hilde Kuehne
@@ -93,4 +102,4 @@ For a full publication list, see my [Google Scholar](https://scholar.google.com/
 
 ---
 
-*Last updated: July 2026*
+*Updated in December 2026*
