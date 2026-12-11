@@ -53,6 +53,7 @@
     <script>
       // Apply a saved theme choice before paint so there's no flash.
       // No saved choice = follow the OS (handled in CSS via color-scheme).
+      document.documentElement.classList.add('js');
       (function () {
         try {
           var t = localStorage.getItem('theme');
@@ -62,33 +63,45 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="stylesheet.css">
+    <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="stylesheet.css?v=2026-12l">
     <link rel="describedby" href="/sitemap.xml" type="application/xml">
     <link rel="alternate" type="text/markdown" href="/index.md">
     <script defer src="analytics.js"></script>
+    <script defer src="js/scenes.js?v=2026-12l"></script>
+    <script defer src="js/site.js?v=2026-12l"></script>
   </head>
 
   <body>
     <!-- NOTE: index.md mirrors this page's content. Update both together. -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header class="running-head">
+      <div class="running-head__inner">
+        <a href="#top" class="running-head__title"><b>Edson Araujo</b><span> · PhD Student, University of Tübingen</span></a>
+        <nav aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#news">News</a>
+          <a href="#research">Research</a>
+          <a href="#publications">Publications</a>
+        </nav>
+      </div>
+      <div class="running-head__progress" aria-hidden="true"></div>
+    </header>
     <main id="main-content" class="main-container">
-      <!-- Header & Profile -->
-      <section class="profile-section">
-        <div class="profile-content">
-          <h1>Edson Araujo</h1>
-          <p>I'm a PhD Student at <a href="https://uni-tuebingen.de/">University of Tübingen</a>, working with <a href="https://hildekuehne.github.io/">Prof. Hilde Kuehne</a> and co-advised by <a href="https://www.csail.mit.edu/person/jim-glass">Dr. Jim Glass</a> (MIT CSAIL). Our work is part of the <a href="https://sightandsound.csail.mit.edu/">MIT-IBM Watson AI Sight and Sound Project</a>, where I focus on audio-visual reasoning, multimodal large language models, and test-time adaptation.</p>
-          <p>I'm currently a Research Scientist Intern at <img src="images/meta-logo.svg" alt="Meta" class="inline-logo" width="72" height="48" decoding="async"><a href="https://about.meta.com/">Meta</a> on the RL Audio team.</p>
-          <p>I did my Master's in Computer Science at <a href="https://ufmg.br/">UFMG</a> under the supervision of <a href="https://homepages.dcc.ufmg.br/~erickson/">Prof. Erickson Nascimento</a>, period in which I was able to collaborate in different research topics such as video summarization and image descriptors.</p>
-          <nav class="header-links" aria-label="Profile links">
-            <a href="data/Edson_CV.pdf">CV</a>
-            <a href="https://scholar.google.com/citations?hl=en&user=tHOHQ7IAAAAJ">Scholar</a>
-            <a href="https://twitter.com/edsonroteia">Twitter</a>
-            <a href="https://bsky.app/profile/edsonroteia.bsky.social">Bluesky</a>
-            <a href="https://github.com/edsonroteia/">GitHub</a>
+      <!-- Cover -->
+      <section class="cover" id="top" data-steer>
+        <div class="cover__text">
+          <p class="cover__kicker">PhD Student · University of Tübingen</p>
+          <h1 class="cover__title">Edson Araujo</h1>
+          <p class="cover__sub">Teaching models to reason jointly over what they <em class="see">see</em> and what they <em class="hear">hear</em>.</p>
+          <nav class="cover__links" aria-label="Profile links">
+            <a class="btn" href="data/Edson_CV.pdf">CV</a>
+            <a class="btn" href="https://scholar.google.com/citations?hl=en&user=tHOHQ7IAAAAJ">Scholar</a>
+            <a class="btn" href="https://github.com/edsonroteia/">GitHub</a>
+            <a class="btn" href="https://twitter.com/edsonroteia">Twitter</a>
+            <a class="btn" href="https://bsky.app/profile/edsonroteia.bsky.social">Bluesky</a>
           </nav>
-          <p class="contact-line">
-            Email: <span id="email" class="email-hint">[first_name]@[last_name].info</span>
-          </p>
+          <p class="contact-line"><span id="email" class="email-hint">[first_name]@[last_name].info</span></p>
           <script>
             // Progressive enhancement: assemble the address at runtime so no
             // plaintext email appears in the static HTML. Falls back to the hint.
@@ -104,28 +117,49 @@
             })();
           </script>
         </div>
-        <div class="profile-image">
-          <img src="images/profile_pic_bright.jpeg" alt="Portrait photo of Edson Araujo" width="640" height="640" decoding="async" fetchpriority="high">
+        <div class="cover__art">
+          <div class="cover__scene" data-scene="cube" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="block reveal" id="about">
+        <header class="shead">
+            <h2>About</h2>
+          </header>
+        <div class="about">
+          <div class="about__photo">
+            <img src="images/profile_pic_bright.jpeg" alt="Portrait photo of Edson Araujo" width="640" height="640" decoding="async" fetchpriority="high">
+          </div>
+          <div class="about__text">
+            <p class="lead">I'm a PhD Student at <a href="https://uni-tuebingen.de/">University of Tübingen</a>, working with <a href="https://hildekuehne.github.io/">Prof. Hilde Kuehne</a> and co-advised by <a href="https://www.csail.mit.edu/person/jim-glass">Dr. Jim Glass</a> (MIT CSAIL). Our work is part of the <a href="https://sightandsound.csail.mit.edu/">MIT-IBM Watson AI Sight and Sound Project</a>, where I focus on audio-visual reasoning, multimodal large language models, and test-time adaptation.</p>
+            <p class="now"><span class="now__dot" aria-hidden="true"></span><span class="now__label">Now</span><span>Research Scientist Intern at <img src="images/meta-logo.svg" alt="Meta" class="inline-logo" width="72" height="48" decoding="async"><a href="https://about.meta.com/">Meta</a> on the RL Audio team.</span></p>
+            <p>I did my Master's in Computer Science at <a href="https://ufmg.br/">UFMG</a> under the supervision of <a href="https://homepages.dcc.ufmg.br/~erickson/">Prof. Erickson Nascimento</a>, period in which I was able to collaborate in different research topics such as video summarization and image descriptors.</p>
+          </div>
         </div>
       </section>
 
       <!-- News -->
-      <section class="news-section">
-        <h2>News</h2>
-        <div id="news-items">
-          <p class="news-item"><span class="news-date">06.2026</span><span class="news-text">Started as a Research Scientist Intern at <img src="images/meta-logo.svg" alt="Meta" class="inline-logo" width="72" height="48" decoding="async"><a href="https://about.meta.com/">Meta</a> on the RL Audio team.</span></p>
-          <p class="news-item"><span class="news-date">05.2026</span><span class="news-text">Accepted to the <a href="https://cvpr.thecvf.com/Conferences/2026/CallForDoctoralConsortium">CVPR 2026 Doctoral Consortium</a>!</span></p>
-          <p class="news-item"><span class="news-date">04.2026</span><span class="news-text">Recognized as a <em>'Top 200'</em> reviewer at <a href="https://iclr.cc/">ICLR 2026</a>.</span></p>
-          <p class="news-item"><span class="news-date">12.2025</span><span class="news-text">We are organizing the fifth edition of the <a href="https://mmfm-workshop.github.io/">"What is Next in Multimodal Foundation Models?"</a> Workshop (CVPR 2026)</span></p>
-          <p class="news-item"><span class="news-date">08.2025</span><span class="news-text">Omni-R1 was accepted to <a href="https://2025.ieeeasru.org/">ASRU 2025</a>! <em>(shortlisted for Best Student Paper!)</em></span></p>
-          <p class="news-item"><span class="news-date">05.2025</span><span class="news-text">Omni-R1, our latest work from the MIT-IBM Watson AI Sight and Sound Project, is out <a href="https://arxiv.org/abs/2505.09439">on ArXiv</a>!</span></p>
-          <p class="news-item"><span class="news-date">05.2025</span><span class="news-text">CAV-MAE Sync is also going to be presented at the <a href="https://www.latinxinai.org/cvpr-2025">LatinX</a>, <a href="https://sites.google.com/view/mmfm3rdworkshop/organizers?authuser=0">MMFM</a> and <a href="https://sightsound.org/">Sight and Sound</a> Workshops at CVPR 2025!</span></p>
-          <p class="news-item"><span class="news-date">02.2025</span><span class="news-text">CAV-MAE Sync was accepted to CVPR 2025 as a poster presentation. Paper is <a href="https://arxiv.org/abs/2505.01237">on ArXiv</a>.</span></p>
-        </div>
-        <button id="news-toggle" class="text-button" type="button" aria-expanded="false" aria-controls="more-news">Show more</button>
-        <div id="more-news" hidden>
-          <p class="news-item"><span class="news-date">10.2023</span><span class="news-text">I joined my PhD Program under the supervision of <a href="https://hildekuehne.github.io/">Prof. Hilde Kuehne</a> to work on multimodal learning.</span></p>
-          <p class="news-item"><span class="news-date">05.2023</span><span class="news-text">I defended my Master Thesis on "An Audiovisual Approach for Video Summarization Using Psychoacoustic Features"</span></p>
+      <section class="block news-section reveal" id="news">
+        <header class="shead">
+            <h2>News</h2>
+          </header>
+        <div class="news-wrap">
+          <div id="news-items" class="timeline">
+            <p class="news-item is-now"><span class="news-date">06.2026</span><span class="news-text">Started as a Research Scientist Intern at <img src="images/meta-logo.svg" alt="Meta" class="inline-logo" width="72" height="48" decoding="async"><a href="https://about.meta.com/">Meta</a> on the RL Audio team.</span></p>
+            <p class="news-item"><span class="news-date">05.2026</span><span class="news-text">Accepted to the <a href="https://cvpr.thecvf.com/Conferences/2026/CallForDoctoralConsortium">CVPR 2026 Doctoral Consortium</a>!</span></p>
+            <p class="news-item"><span class="news-date">04.2026</span><span class="news-text">Recognized as a <em>'Top 200'</em> reviewer at <a href="https://iclr.cc/">ICLR 2026</a>.</span></p>
+            <p class="news-item"><span class="news-date">12.2025</span><span class="news-text">We are organizing the fifth edition of the <a href="https://mmfm-workshop.github.io/">"What is Next in Multimodal Foundation Models?"</a> Workshop (CVPR 2026)</span></p>
+            <p class="news-item"><span class="news-date">08.2025</span><span class="news-text">Omni-R1 was accepted to <a href="https://2025.ieeeasru.org/">ASRU 2025</a>! <em>(shortlisted for Best Student Paper!)</em></span></p>
+            <p class="news-item"><span class="news-date">05.2025</span><span class="news-text">Omni-R1, our latest work from the MIT-IBM Watson AI Sight and Sound Project, is out <a href="https://arxiv.org/abs/2505.09439">on ArXiv</a>!</span></p>
+            <p class="news-item"><span class="news-date">05.2025</span><span class="news-text">CAV-MAE Sync is also going to be presented at the <a href="https://www.latinxinai.org/cvpr-2025">LatinX</a>, <a href="https://sites.google.com/view/mmfm3rdworkshop/organizers?authuser=0">MMFM</a> and <a href="https://sightsound.org/">Sight and Sound</a> Workshops at CVPR 2025!</span></p>
+            <p class="news-item"><span class="news-date">02.2025</span><span class="news-text">CAV-MAE Sync was accepted to CVPR 2025 as a poster presentation. Paper is <a href="https://arxiv.org/abs/2505.01237">on ArXiv</a>.</span></p>
+            <div id="more-news" hidden>
+              <p class="news-item"><span class="news-date">10.2023</span><span class="news-text">I joined my PhD Program under the supervision of <a href="https://hildekuehne.github.io/">Prof. Hilde Kuehne</a> to work on multimodal learning.</span></p>
+              <p class="news-item"><span class="news-date">05.2023</span><span class="news-text">I defended my Master Thesis on "An Audiovisual Approach for Video Summarization Using Psychoacoustic Features"</span></p>
+            </div>
+          </div>
+          <button id="news-toggle" class="text-button" type="button" aria-expanded="false" aria-controls="more-news">Show more</button>
         </div>
       </section>
       <script>
@@ -146,132 +180,183 @@
       </script>
 
       <!-- Research -->
-      <section>
-        <h2>Research</h2>
-        <p>My research asks how models can reason jointly over what they see and what they hear. I study <a href="https://edsonroteia.github.io/cav-mae-sync/">audio-visual representation learning</a>, building self-supervised encoders that align sound and vision at a fine temporal scale. I extend this to <a href="https://edsonroteia.github.io/AVRT/">audio-visual reasoning with multimodal large language models</a>, so that a model can combine evidence from both modalities to answer questions. I also work on <a href="https://edsonroteia.github.io/tta-vid/">test-time adaptation for video reasoning</a>, adapting models to new videos without labels. Some papers are <span class="highlight">highlighted</span>.</p>
+      <section class="block reveal" id="research">
+        <header class="shead">
+            <h2>Research</h2>
+            <p class="shead__note">Hover or tap a step to see it drawn</p>
+          </header>
+        <div class="research-intro">
+          <p class="headline">My research asks how models can reason jointly over what they see and what they hear.</p>
+          <p>I study <a href="https://edsonroteia.github.io/cav-mae-sync/">audio-visual representation learning</a>, building self-supervised encoders that align sound and vision at a fine temporal scale. I extend this to <a href="https://edsonroteia.github.io/AVRT/">audio-visual reasoning with multimodal large language models</a>, so that a model can combine evidence from both modalities to answer questions. I also work on <a href="https://edsonroteia.github.io/tta-vid/">test-time adaptation for video reasoning</a>, adapting models to new videos without labels.</p>
+        </div>
+        <div class="trajectory" data-trajectory>
+            <ol class="trajectory__list" role="list">
+              <li class="era"><span class="era__title">B.Sc. · UFMG, Brazil</span>
+                <button type="button" class="step" data-step="skim" data-n="1" data-title="Skim the boring parts" data-meta="WACV &amp; CVPR 2020 · TPAMI 2023" data-topic="summarization" aria-pressed="true">Semantic fast-forward</button>
+                <button type="button" class="step" data-step="drive" data-n="2" data-title="Sound and the driver" data-meta="UC Berkeley · IROS 2019" data-topic="driving">Auditory annoyance &amp; driving</button>
+              </li>
+              <li class="era"><span class="era__title">M.Sc. · UFMG, Brazil</span>
+                <button type="button" class="step" data-step="summ" data-n="3" data-title="Let the audio pick the summary" data-meta="MSc thesis · UFMG 2023" data-topic="">Audio-visual summarization</button>
+              </li>
+              <li class="era"><span class="era__title">PhD · University of Tübingen</span>
+                <button type="button" class="step" data-step="shared" data-n="4" data-title="A shared audio-visual space" data-meta="CAV-MAE Sync · CVPR 2025" data-topic="representation">Audio-visual representations</button>
+                <button type="button" class="step" data-step="reason" data-n="5" data-title="Reasoning across modalities" data-meta="Omni-R1 · ASRU 2025 · AVRT · arXiv 2026" data-topic="reasoning">Audio-visual reasoning with LLMs</button>
+                <button type="button" class="step" data-step="video" data-n="6" data-title="Adapting at test time, without labels" data-meta="TTA-Vid · arXiv 2026" data-topic="reasoning">Video reasoning at test time</button>
+              </li>
+              <li class="era era--now"><span class="era__title">Research Intern · Meta</span>
+                <span class="era__note">RL Audio team, 2026</span>
+              </li>
+            </ol>
+            <figure class="trajectory__stage">
+              <div class="trajectory__scene" data-scene="skim"></div>
+              <figcaption>
+                <span class="trajectory__n">1 / 6</span>
+                <span class="trajectory__title">Skim the boring parts</span>
+                <span class="trajectory__meta">WACV &amp; CVPR 2020 · TPAMI 2023</span>
+                <a class="trajectory__papers" href="#publications" data-filter-link>See the papers ↓</a>
+              </figcaption>
+            </figure>
+          </div>
       </section>
 
       <!-- Service -->
-      <section>
-        <h2>Service</h2>
-        <p>Organizer, <a href="https://mmfm-workshop.github.io/">"What is Next in Multimodal Foundation Models?"</a> Workshop at CVPR 2026 (fifth edition).</p>
-        <p>Reviewer for CVPR, ICLR (recognized as a <em>'Top 200'</em> reviewer at ICLR 2026), and related venues.</p>
+      <section class="block reveal" id="service">
+        <header class="shead">
+            <h2>Service</h2>
+          </header>
+        <div class="service">
+          <div class="service__card"><span class="service__role">Organizer</span><p><a href="https://mmfm-workshop.github.io/">"What is Next in Multimodal Foundation Models?"</a> Workshop at CVPR 2026 (fifth edition).</p></div>
+          <div class="service__card"><span class="service__role">Reviewer</span><p>CVPR, ICLR (recognized as a <em>'Top 200'</em> reviewer at ICLR 2026), and related venues.</p></div>
+        </div>
       </section>
 
       <!-- Publications -->
-      <section>
-        <h2>Selected Publications</h2>
-        <div class="publications-list">
-          <article class="publication publication-highlight">
-            <a class="publication-media" href="https://edsonroteia.github.io/AVRT/" aria-label="AVRT project page">
-              <img src="images/avrt.webp" alt="AVRT architecture diagram showing audio-visual reasoning transfer from single-modality teachers" width="405" height="214" decoding="async">
-            </a>
-            <div class="publication-body">
-              <a class="papertitle" href="https://edsonroteia.github.io/AVRT/">AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers</a>
-              <div class="authors"><strong>Edson Araujo</strong>, Saurabhchand Bhati, M. Jehanzeb Mirza, Brian Kingsbury, Samuel Thomas, Rogerio Feris, James R. Glass, Hilde Kuehne</div>
-              <div class="venue">arXiv preprint, 2026</div>
-              <div class="paper-links"><a href="https://edsonroteia.github.io/AVRT/">Project</a> · <a href="https://arxiv.org/abs/2604.16617">arXiv</a> · <a href="data/avrt.bib">BibTeX</a></div>
-              <p class="paper-desc">Composes multimodal reasoning traces from single-modality teachers via LLM merging. Achieves +7.8 avg. improvement on audio-visual benchmarks and +6.3 on audio benchmarks.</p>
-            </div>
-          </article>
-
-          <article class="publication publication-highlight">
-            <a class="publication-media" href="https://edsonroteia.github.io/tta-vid/" aria-label="TTA-Vid project page">
-              <img src="images/ttavid.webp" alt="TTA-Vid framework diagram for test-time adaptation on instructional videos" width="260" height="274" loading="lazy" decoding="async">
-            </a>
-            <div class="publication-body">
-              <a class="papertitle" href="https://edsonroteia.github.io/tta-vid/">TTA-Vid: Generalized Test-Time Adaptation for Video Reasoning</a>
-              <div class="authors">Soumya Shamarao Jahagirdar*, <strong>Edson Araujo</strong>*, Anna Kukleva, M. Jehanzeb Mirza, Saurabhchand Bhati, Samuel Thomas, Brian Kingsbury, Rogerio Feris, James R. Glass, Hilde Kuehne</div>
-              <div class="venue">arXiv preprint, 2026</div>
-              <div class="paper-links"><a href="https://edsonroteia.github.io/tta-vid/">Project</a> · <a href="https://arxiv.org/abs/2604.00696">arXiv</a> · <a href="data/ttavid.bib">BibTeX</a></div>
-              <p class="paper-desc">Adapts video-language models at test time using step-by-step frame reasoning and multi-armed bandit frame selection. No labels required.</p>
-            </div>
-          </article>
-
-          <article class="publication">
-            <a class="publication-media" href="https://arxiv.org/abs/2505.09439" aria-label="Omni-R1 arXiv page">
-              <img src="images/Omni-R1.webp" alt="Omni-R1 model architecture for audio LLM fine-tuning" width="400" height="260" loading="lazy" decoding="async">
-            </a>
-            <div class="publication-body">
-              <a class="papertitle" href="https://arxiv.org/abs/2505.09439">Omni-R1: Do You Really Need Audio to Fine-Tune Your Audio LLM?</a>
-              <div class="authors">Andrew Rouditchenko, Saurabhchand Bhati, <strong>Edson Araujo</strong>, Samuel Thomas, Hilde Kuehne, Rogerio Feris, James Glass</div>
-              <div class="venue">ASRU 2025</div>
-              <div class="paper-links"><a href="https://arxiv.org/abs/2505.09439">arXiv</a> · <a href="data/omnir1.bib">BibTeX</a></div>
-              <p class="paper-desc">Fine-tunes Qwen2.5-Omni using GRPO, achieving SOTA on MMAU. Surprisingly, text-only fine-tuning also improves audio performance.</p>
-            </div>
-          </article>
-
-          <article class="publication publication-highlight">
-            <a class="publication-media" href="https://edsonroteia.github.io/cav-mae-sync/" aria-label="CAV-MAE Sync project page">
-              <img src="images/cavmaesync-removebg-preview.webp" alt="CAV-MAE Sync architecture showing fine-grained audio-visual alignment" width="400" height="383" loading="lazy" decoding="async">
-            </a>
-            <div class="publication-body">
-              <a class="papertitle" href="https://edsonroteia.github.io/cav-mae-sync/">CAV-MAE Sync: Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment</a>
-              <div class="authors"><strong>Edson Araujo</strong>, Andrew Rouditchenko, Yuan Gong, Saurabhchand Bhati, Samuel Thomas, Brian Kingsbury, Leonid Karlinsky, Rogerio Feris, James R. Glass, Hilde Kuehne</div>
-              <div class="venue venue-top">CVPR 2025</div>
-              <div class="paper-links"><a href="https://edsonroteia.github.io/cav-mae-sync/">Project</a> · <a href="https://github.com/edsonroteia/cav-mae-sync">Code</a> · <a href="https://arxiv.org/abs/2505.01237">arXiv</a> · <a href="data/cavmaesync.bib">BibTeX</a></div>
-              <p class="paper-desc">Fine-grained audio-visual alignment using temporal sequences instead of global representations. Outperforms complex architectures on retrieval, classification, and localization.</p>
-            </div>
-          </article>
-
-          <article class="publication">
-            <a class="publication-media" href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/tpami2023" aria-label="Text-Driven Video Acceleration project page">
-              <img src="images/vdan+.webp" alt="VDAN+ architecture for text-driven video acceleration using reinforcement learning" width="400" height="183" loading="lazy" decoding="async">
-            </a>
-            <div class="publication-body">
-              <a class="papertitle" href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/tpami2023">Text-Driven Video Acceleration: A Weakly-Supervised Reinforcement Learning Method</a>
-              <div class="authors">Washington Ramos, Michel Silva, <strong>Edson Araujo</strong>, Victor Moura, Keller Oliveira, Leandro Soriano Marcolino</div>
-              <div class="venue venue-top">TPAMI 2023</div>
-              <div class="paper-links"><a href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/tpami2023">Project</a> · <a href="https://github.com/verlab/TextDrivenVideoAcceleration_TPAMI_2022">Code</a> · <a href="https://arxiv.org/abs/2203.15778">arXiv</a> · <a href="data/tpami2023.bib">BibTeX</a></div>
-              <p class="paper-desc">Weakly-supervised RL method for text-driven video acceleration using VDAN+ architecture.</p>
-            </div>
-          </article>
-
-          <article class="publication">
-            <a class="publication-media" href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/cvpr2020" aria-label="Straight to the Point project page">
-              <img src="images/vdan.webp" alt="VDAN network diagram for video fast-forwarding via reinforcement learning" width="400" height="367" loading="lazy" decoding="async">
-            </a>
-            <div class="publication-body">
-              <a class="papertitle" href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/cvpr2020">Straight to the Point: Fast-Forwarding Videos via Reinforcement Learning Using Textual Data</a>
-              <div class="authors">Washington Ramos, Michel Silva, <strong>Edson Araujo</strong>, Leandro Soriano Marcolino, Erickson Nascimento</div>
-              <div class="venue venue-top">CVPR 2020</div>
-              <div class="paper-links"><a href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/cvpr2020">Project</a> · <a href="https://github.com/verlab/StraightToThePoint_CVPR_2020">Code</a> · <a href="http://arxiv.org/abs/2003.14229">arXiv</a> · <a href="data/cvpr2020.bib">BibTeX</a></div>
-              <p class="paper-desc">RL-based video acceleration using textual guidance and the VDAN architecture. SOTA on F1 and segment coverage.</p>
-            </div>
-          </article>
-
-          <article class="publication">
-            <a class="publication-media" href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/" aria-label="Personalizing Fast-Forward Videos project page">
-              <img src="images/wacv2020.webp" alt="System diagram for personalized video fast-forwarding using social network data" width="400" height="256" loading="lazy" decoding="async">
-            </a>
-            <div class="publication-body">
-              <a class="papertitle" href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/">Personalizing Fast-Forward Videos Based on Visual and Textual Features from Social Network</a>
-              <div class="authors">Washington Ramos, Michel Silva, <strong>Edson Araujo</strong>, Alan Neves, Erickson Nascimento</div>
-              <div class="venue">WACV 2020</div>
-              <div class="paper-links"><a href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/">Project</a> · <a href="https://arxiv.org/abs/1912.12655">arXiv</a> · <a href="data/wacv2020.bib">BibTeX</a></div>
-              <p class="paper-desc">Personalized FPV fast-forwarding using social network data to infer user interests.</p>
-            </div>
-          </article>
-
-          <article class="publication">
-            <a class="publication-media" href="https://ieeexplore.ieee.org/document/8967520" aria-label="Auditory annoyance and driving style paper">
-              <img src="images/iros.webp" alt="Experimental setup showing driving simulation with auditory annoyance measurement" width="400" height="348" loading="lazy" decoding="async">
-            </a>
-            <div class="publication-body">
-              <a class="papertitle" href="https://ieeexplore.ieee.org/document/8967520">On Modeling the Effects of Auditory Annoyance on Driving Style and Passenger Comfort</a>
-              <div class="authors"><strong>Edson Araujo</strong>, Michal Gregor, Isabella Huang, Erickson R. Nascimento, Ruzena Bajcsy</div>
-              <div class="venue">IROS 2019</div>
-              <div class="paper-links"><a href="https://ieeexplore.ieee.org/document/8967520">Paper</a> · <a href="data/iros2019.bib">BibTeX</a></div>
-              <p class="paper-desc">Detects driver annoyance from inertial measurements with 77% accuracy. Studies acoustic impact on driving style.</p>
-            </div>
-          </article>
+      <section class="block reveal" id="publications">
+        <header class="shead">
+            <h2>Selected Publications</h2>
+            <p class="shead__note">Some papers are <span class="highlight">highlighted</span> · full list on <a href="https://scholar.google.com/citations?hl=en&user=tHOHQ7IAAAAJ">Google Scholar</a></p>
+          </header>
+        <div class="filters" role="toolbar" aria-label="Filter publications">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span>8</span></button>
+          <button type="button" class="chip" data-filter="highlight" aria-pressed="false">Highlighted <span>3</span></button>
+          <button type="button" class="chip" data-filter="reasoning" aria-pressed="false">Multimodal reasoning <span>3</span></button>
+          <button type="button" class="chip" data-filter="representation" aria-pressed="false">Audio-visual learning <span>1</span></button>
+          <button type="button" class="chip" data-filter="summarization" aria-pressed="false">Video summarization <span>3</span></button>
+          <button type="button" class="chip" data-filter="driving" aria-pressed="false">Audio &amp; driving <span>1</span></button>
         </div>
-        <p class="full-list">For a full publication list, see my <a href="https://scholar.google.com/citations?hl=en&user=tHOHQ7IAAAAJ">Google Scholar</a>.</p>
+        <div class="publications-list">
+              <article class="publication publication-highlight" data-topic="reasoning">
+                <a class="publication-media" href="https://edsonroteia.github.io/AVRT/" aria-label="AVRT project page">
+                  <img src="images/avrt.webp" alt="AVRT architecture diagram showing audio-visual reasoning transfer from single-modality teachers" width="405" height="214" decoding="async">
+                </a>
+                <div class="publication-body">
+                  <a class="papertitle" href="https://edsonroteia.github.io/AVRT/">AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers</a>
+                  <div class="authors"><strong>Edson Araujo</strong>, Saurabhchand Bhati, M. Jehanzeb Mirza, Brian Kingsbury, Samuel Thomas, Rogerio Feris, James R. Glass, Hilde Kuehne</div>
+                  <div class="venue">arXiv preprint, 2026</div>
+                  <div class="paper-links"><a href="https://edsonroteia.github.io/AVRT/">Project</a> · <a href="https://arxiv.org/abs/2604.16617">arXiv</a> · <a href="data/avrt.bib">BibTeX</a></div>
+                  <p class="paper-desc">Composes multimodal reasoning traces from single-modality teachers via LLM merging. Achieves +7.8 avg. improvement on audio-visual benchmarks and +6.3 on audio benchmarks.</p>
+                </div>
+              </article>
+
+              <article class="publication publication-highlight" data-topic="reasoning">
+                <a class="publication-media" href="https://edsonroteia.github.io/tta-vid/" aria-label="TTA-Vid project page">
+                  <img src="images/ttavid.webp" alt="TTA-Vid framework diagram for test-time adaptation on instructional videos" width="260" height="274" loading="lazy" decoding="async">
+                </a>
+                <div class="publication-body">
+                  <a class="papertitle" href="https://edsonroteia.github.io/tta-vid/">TTA-Vid: Generalized Test-Time Adaptation for Video Reasoning</a>
+                  <div class="authors">Soumya Shamarao Jahagirdar*, <strong>Edson Araujo</strong>*, Anna Kukleva, M. Jehanzeb Mirza, Saurabhchand Bhati, Samuel Thomas, Brian Kingsbury, Rogerio Feris, James R. Glass, Hilde Kuehne</div>
+                  <div class="venue">arXiv preprint, 2026</div>
+                  <div class="paper-links"><a href="https://edsonroteia.github.io/tta-vid/">Project</a> · <a href="https://arxiv.org/abs/2604.00696">arXiv</a> · <a href="data/ttavid.bib">BibTeX</a></div>
+                  <p class="paper-desc">Adapts video-language models at test time using step-by-step frame reasoning and multi-armed bandit frame selection. No labels required.</p>
+                </div>
+              </article>
+
+              <article class="publication" data-topic="reasoning">
+                <a class="publication-media" href="https://arxiv.org/abs/2505.09439" aria-label="Omni-R1 arXiv page">
+                  <img src="images/Omni-R1.webp" alt="Omni-R1 model architecture for audio LLM fine-tuning" width="400" height="260" loading="lazy" decoding="async">
+                </a>
+                <div class="publication-body">
+                  <a class="papertitle" href="https://arxiv.org/abs/2505.09439">Omni-R1: Do You Really Need Audio to Fine-Tune Your Audio LLM?</a>
+                  <div class="authors">Andrew Rouditchenko, Saurabhchand Bhati, <strong>Edson Araujo</strong>, Samuel Thomas, Hilde Kuehne, Rogerio Feris, James Glass</div>
+                  <div class="venue">ASRU 2025</div>
+                  <div class="paper-links"><a href="https://arxiv.org/abs/2505.09439">arXiv</a> · <a href="data/omnir1.bib">BibTeX</a></div>
+                  <p class="paper-desc">Fine-tunes Qwen2.5-Omni using GRPO, achieving SOTA on MMAU. Surprisingly, text-only fine-tuning also improves audio performance.</p>
+                </div>
+              </article>
+
+              <article class="publication publication-highlight" data-topic="representation">
+                <a class="publication-media" href="https://edsonroteia.github.io/cav-mae-sync/" aria-label="CAV-MAE Sync project page">
+                  <img src="images/cavmaesync-removebg-preview.webp" alt="CAV-MAE Sync architecture showing fine-grained audio-visual alignment" width="400" height="383" loading="lazy" decoding="async">
+                </a>
+                <div class="publication-body">
+                  <a class="papertitle" href="https://edsonroteia.github.io/cav-mae-sync/">CAV-MAE Sync: Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment</a>
+                  <div class="authors"><strong>Edson Araujo</strong>, Andrew Rouditchenko, Yuan Gong, Saurabhchand Bhati, Samuel Thomas, Brian Kingsbury, Leonid Karlinsky, Rogerio Feris, James R. Glass, Hilde Kuehne</div>
+                  <div class="venue venue-top">CVPR 2025</div>
+                  <div class="paper-links"><a href="https://edsonroteia.github.io/cav-mae-sync/">Project</a> · <a href="https://github.com/edsonroteia/cav-mae-sync">Code</a> · <a href="https://arxiv.org/abs/2505.01237">arXiv</a> · <a href="data/cavmaesync.bib">BibTeX</a></div>
+                  <p class="paper-desc">Fine-grained audio-visual alignment using temporal sequences instead of global representations. Outperforms complex architectures on retrieval, classification, and localization.</p>
+                </div>
+              </article>
+
+              <article class="publication" data-topic="summarization">
+                <a class="publication-media" href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/tpami2023" aria-label="Text-Driven Video Acceleration project page">
+                  <img src="images/vdan+.webp" alt="VDAN+ architecture for text-driven video acceleration using reinforcement learning" width="400" height="183" loading="lazy" decoding="async">
+                </a>
+                <div class="publication-body">
+                  <a class="papertitle" href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/tpami2023">Text-Driven Video Acceleration: A Weakly-Supervised Reinforcement Learning Method</a>
+                  <div class="authors">Washington Ramos, Michel Silva, <strong>Edson Araujo</strong>, Victor Moura, Keller Oliveira, Leandro Soriano Marcolino</div>
+                  <div class="venue venue-top">TPAMI 2023</div>
+                  <div class="paper-links"><a href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/tpami2023">Project</a> · <a href="https://github.com/verlab/TextDrivenVideoAcceleration_TPAMI_2022">Code</a> · <a href="https://arxiv.org/abs/2203.15778">arXiv</a> · <a href="data/tpami2023.bib">BibTeX</a></div>
+                  <p class="paper-desc">Weakly-supervised RL method for text-driven video acceleration using VDAN+ architecture.</p>
+                </div>
+              </article>
+
+              <article class="publication" data-topic="summarization">
+                <a class="publication-media" href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/cvpr2020" aria-label="Straight to the Point project page">
+                  <img src="images/vdan.webp" alt="VDAN network diagram for video fast-forwarding via reinforcement learning" width="400" height="367" loading="lazy" decoding="async">
+                </a>
+                <div class="publication-body">
+                  <a class="papertitle" href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/cvpr2020">Straight to the Point: Fast-Forwarding Videos via Reinforcement Learning Using Textual Data</a>
+                  <div class="authors">Washington Ramos, Michel Silva, <strong>Edson Araujo</strong>, Leandro Soriano Marcolino, Erickson Nascimento</div>
+                  <div class="venue venue-top">CVPR 2020</div>
+                  <div class="paper-links"><a href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/cvpr2020">Project</a> · <a href="https://github.com/verlab/StraightToThePoint_CVPR_2020">Code</a> · <a href="http://arxiv.org/abs/2003.14229">arXiv</a> · <a href="data/cvpr2020.bib">BibTeX</a></div>
+                  <p class="paper-desc">RL-based video acceleration using textual guidance and the VDAN architecture. SOTA on F1 and segment coverage.</p>
+                </div>
+              </article>
+
+              <article class="publication" data-topic="summarization">
+                <a class="publication-media" href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/" aria-label="Personalizing Fast-Forward Videos project page">
+                  <img src="images/wacv2020.webp" alt="System diagram for personalized video fast-forwarding using social network data" width="400" height="256" loading="lazy" decoding="async">
+                </a>
+                <div class="publication-body">
+                  <a class="papertitle" href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/">Personalizing Fast-Forward Videos Based on Visual and Textual Features from Social Network</a>
+                  <div class="authors">Washington Ramos, Michel Silva, <strong>Edson Araujo</strong>, Alan Neves, Erickson Nascimento</div>
+                  <div class="venue">WACV 2020</div>
+                  <div class="paper-links"><a href="https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/">Project</a> · <a href="https://arxiv.org/abs/1912.12655">arXiv</a> · <a href="data/wacv2020.bib">BibTeX</a></div>
+                  <p class="paper-desc">Personalized FPV fast-forwarding using social network data to infer user interests.</p>
+                </div>
+              </article>
+
+              <article class="publication" data-topic="driving">
+                <a class="publication-media" href="https://ieeexplore.ieee.org/document/8967520" aria-label="Auditory annoyance and driving style paper">
+                  <img src="images/iros.webp" alt="Experimental setup showing driving simulation with auditory annoyance measurement" width="400" height="348" loading="lazy" decoding="async">
+                </a>
+                <div class="publication-body">
+                  <a class="papertitle" href="https://ieeexplore.ieee.org/document/8967520">On Modeling the Effects of Auditory Annoyance on Driving Style and Passenger Comfort</a>
+                  <div class="authors"><strong>Edson Araujo</strong>, Michal Gregor, Isabella Huang, Erickson R. Nascimento, Ruzena Bajcsy</div>
+                  <div class="venue">IROS 2019</div>
+                  <div class="paper-links"><a href="https://ieeexplore.ieee.org/document/8967520">Paper</a> · <a href="data/iros2019.bib">BibTeX</a></div>
+                  <p class="paper-desc">Detects driver annoyance from inertial measurements with 77% accuracy. Studies acoustic impact on driving style.</p>
+                </div>
+              </article>
+            </div>
       </section>
-      <footer class="footer">
-        <p>Design inspired by <a href="https://jonbarron.info/">Jon Barron</a> · Last updated: July 2026</p>
-      </footer>
     </main>
+    <footer class="footer">
+            <div class="footer__row">
+        <p>Design inspired by <a href="https://jonbarron.info/">Jon Barron</a> · Last updated: December 2026</p>
+        <p><a href="#top">Back to top ↑</a></p>
+      </div>
+    </footer>
     <div class="theme-dock">
       <span class="theme-dock__cue" aria-hidden="true">
         <svg class="theme-dock__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

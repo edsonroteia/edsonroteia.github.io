@@ -27,6 +27,13 @@ I did my Master's in Computer Science at [UFMG](https://ufmg.br/) under the supe
 
 My research asks how models can reason jointly over what they see and what they hear. I study [audio-visual representation learning](https://edsonroteia.github.io/cav-mae-sync/), building self-supervised encoders that align sound and vision at a fine temporal scale. I extend this to [audio-visual reasoning with multimodal large language models](https://edsonroteia.github.io/AVRT/), so that a model can combine evidence from both modalities to answer questions. I also work on [test-time adaptation for video reasoning](https://edsonroteia.github.io/tta-vid/), adapting models to new videos without labels.
 
+### Research trajectory
+
+- **B.Sc., UFMG, Brazil**: semantic fast-forward (WACV & CVPR 2020, TPAMI 2023); auditory annoyance and driving (UC Berkeley, IROS 2019)
+- **M.Sc., UFMG, Brazil**: audio-visual summarization (MSc thesis, 2023)
+- **PhD, University of Tübingen**: audio-visual representations (CAV-MAE Sync, CVPR 2025); audio-visual reasoning with LLMs (Omni-R1, ASRU 2025; AVRT, arXiv 2026); video reasoning at test time (TTA-Vid, arXiv 2026)
+- **Research Intern, Meta**: RL Audio team, 2026
+
 ## Service
 
 - Organizer, ["What is Next in Multimodal Foundation Models?"](https://mmfm-workshop.github.io/) Workshop at CVPR 2026 (fifth edition).

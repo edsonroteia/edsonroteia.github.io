@@ -19,7 +19,8 @@
     </script>
     <!-- Absolute paths: 404 can be served at any URL depth. -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/stylesheet.css">
+    <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/stylesheet.css?v=2026-12c">
     <style>
       /* Center the small message block vertically without extra classes. */
       .notfound {
@@ -31,7 +32,7 @@
         text-align: center;
       }
       .notfound .code {
-        font-family: 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+        font-family: var(--font);
         font-size: 64px;
         font-weight: 600;
         line-height: 1;

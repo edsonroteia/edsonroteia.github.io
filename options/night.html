@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edson Araujo · Night</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="base.css">
+<script defer src="../js/scenes.js?v=opt1"></script>
+<style>
+  :root { --bg: #19191b; --ink: #ececee; --mute: #8d8d93; --dim: #5b5b61; --hair: #2a2a2e; --blue: #6f8ff5; }
+  html { background: var(--bg); color-scheme: dark; }
+  body { color: var(--mute); font: 400 15px/1.6 Figtree, system-ui, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  a { text-decoration: none; color: var(--ink); transition: color .15s; }
+  a:hover { color: var(--blue); }
+  .col { position: relative; z-index: 2; width: min(570px, calc(100% - 40px)); margin: 0 auto; padding: 120px 0 200px; }
+
+  h1 { margin: 0 0 18px; font: inherit; color: var(--ink); }
+  .bio { margin: 0 0 6px; }
+  .cta { display: inline-flex; gap: 6px; color: var(--ink); }
+  .cta span { transition: transform .2s; }
+  .cta:hover span { transform: translateX(3px); }
+
+  /* letters arrive one by one, flashing blue before they settle */
+  .glitch .ch { display: inline-block; white-space: pre; animation: arrive .5s both; animation-delay: var(--d); }
+  @keyframes arrive {
+    0% { opacity: 0; filter: blur(3px); color: var(--blue); }
+    55% { opacity: 1; filter: blur(0); color: var(--blue); }
+    100% { opacity: 1; }
+  }
+
+  h2 { margin: 44px 0 10px; font: inherit; color: var(--mute); }
+  .list { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .item { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; }
+  .item .n { color: var(--ink); white-space: nowrap; }
+  .item .d { color: var(--mute); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .r { color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .item .r.star { color: var(--blue); }
+  a.item { transition: opacity .2s; }
+  .list:hover a.item:not(:hover) { opacity: .4; }
+  a.item:hover .n, a.item.is-peeked .n { color: var(--blue); }
+
+  .now { display: inline-flex; align-items: center; gap: 9px; margin-top: 8px; }
+  .now i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 12px var(--blue); }
+
+  .elsewhere { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+  .time { display: flex; align-items: center; gap: 10px; margin-top: 44px; color: var(--mute); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .time svg { width: 15px; height: 15px; }
+
+  /* the drawing follows the cursor; line art is inverted for the dark ground */
+  .peek { width: 300px; padding: 14px 14px 10px; border-radius: 12px; background: rgba(30, 30, 33, .88); border: 1px solid #333338; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .7); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); display: flex; flex-direction: column-reverse; gap: 8px; }
+  .peek svg { filter: invert(.92) hue-rotate(180deg); }
+  .peek .cap { font-size: 12px; color: var(--mute); }
+
+  /* a big line-art cube peeks in from the corner and turns toward the pointer */
+  .corner { position: fixed; z-index: 1; right: -110px; bottom: -150px; width: 560px; pointer-events: none; opacity: .9; }
+  .corner svg { filter: invert(.92) hue-rotate(180deg) saturate(1.6); }
+
+  /* papers page */
+  .paper { padding: 14px 0; border-top: 1px solid var(--hair); }
+  .paper h3 { margin: 0 0 4px; font: inherit; color: var(--ink); }
+  .paper p { margin: 0 0 6px; font-size: 14px; }
+  .paper p b { color: var(--ink); font-weight: 400; }
+  .paper .links { display: flex; gap: 14px; font-size: 14px; }
+  .paper .links a { color: var(--mute); }
+  .paper .links a:hover { color: var(--blue); }
+  .paper .links .v { color: var(--ink); margin-right: auto; }
+  .back { color: var(--mute); }
+
+  @media (max-width: 640px) { .col { padding-top: 64px; } .corner { width: 340px; right: -90px; bottom: -110px; } .item .d { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .glitch .ch { animation: none; } }
+</style>
+</head>
+<body data-steer>
+<main class="col" id="app"></main>
+<div class="corner" data-scene="cube" aria-hidden="true"></div>
+<div class="peek" data-scene="reason" aria-hidden="true"><div class="cap" data-peek-label></div></div>
+
+<script src="content.js"></script>
+<script src="peek.js"></script>
+<script>
+(() => {
+const S = SITE, app = document.getElementById('app');
+let delay = 100;
+// split text into letters with a little scatter in their arrival times
+const glitch = (txt) => `<span class="glitch" aria-label="${txt}">${[...txt].map((c, i) => `<span class="ch" aria-hidden="true" style="--d:${(delay + i * 7 + ((i * 37) % 23)).toFixed(0)}ms">${c}</span>`).join('')}</span>`;
+
+const papersList = () => S.pubs.map((p) => `
+  <a class="item" href="${p.href}" data-peek="${p.scene}" data-peek-label="${p.short}">
+    <span class="n">${p.short}</span><span class="d">${p.lower}</span>
+    <span class="r${p.star ? ' star' : ''}">${p.venue} ${p.year}</span>
+  </a>`).join('');
+
+const home = () => `
+  <h1>${glitch(S.name)}</h1>
+  <p class="bio">${S.bio}</p>
+  <p class="bio">${S.before}</p>
+  <a class="now" href="${S.now.href}"><i></i>${S.now.text}</a>
+
+  <h2>Papers</h2>
+  <div class="list">${papersList()}</div>
+  <p style="margin:10px 0 0"><a class="cta" href="?page=papers">Every author, every link <span>→</span></a></p>
+
+  <h2>Work</h2>
+  <div class="list">${S.roles.map((r) => `<div class="item"><span class="n"><a href="${r.href}">${r.org}</a></span><span class="d">${r.what}</span><span class="r">${r.when}</span></div>`).join('')}</div>
+
+  <h2>Lately</h2>
+  <div class="list">${S.news.slice(0, 4).map((n) => `<div class="item"><span class="r" style="width:64px">${n.d}</span><span class="d" style="white-space:normal">${n.t}</span></div>`).join('')}</div>
+
+  <h2>Elsewhere</h2>
+  <div class="elsewhere">${S.links.map((l) => `<a href="${l.href}">${l.k}</a>`).join('')}<a id="mail" href="#">Email</a></div>
+
+  <p class="time"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg><span id="clock"></span></p>`;
+
+const papers = () => `
+  <h1><a href="?page=home">${glitch(S.name)}</a></h1>
+  <p class="bio"><a class="back" href="?page=home">← Back</a></p>
+  <h2>Papers</h2>
+  ${S.pubs.map((p) => `
+    <article class="paper" data-peek="${p.scene}" data-peek-label="${p.short}">
+      <h3><a href="${p.href}">${p.full}</a></h3>
+      <p>${p.authors}</p>
+      <div class="links"><span class="v">${p.venue} ${p.year}</span>${p.links.map(([k, u]) => `<a href="${u}">${k}</a>`).join('')}</div>
+    </article>`).join('')}`;
+
+app.innerHTML = page() === 'papers' ? papers() : home();
+const c = document.getElementById('clock');
+if (c) clock(c, (t) => `${t} CET in ${S.city}`);
+const m = document.getElementById('mail');
+if (m) m.href = 'mailto:' + S.email();
+
+Peek({ el: document.querySelector('.peek'), mode: 'cursor', ease: 0.14 });
+})();
+</script>
+</body>
+</html>

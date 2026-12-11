@@ -17,3 +17,13 @@ References:
 - https://developers.cloudflare.com/web-analytics/about/
 - https://developers.cloudflare.com/web-analytics/get-started/
 - https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/
+
+## Illustrations and interactions
+
+The animated line-art figures (the cover cube and the research trajectory) are drawn by a small 3D-to-SVG engine shared with my research slides: 3D points, a camera, a perspective projection, and a frame clock that redraws each visible figure. The source is in `src/` and compiles to the static bundle `js/scenes.js`, which is committed so GitHub Pages needs no build step. After editing `src/`, rebuild with:
+
+```sh
+bun build src/scenes.tsx --outfile js/scenes.js --minify --target browser --production
+```
+
+`js/site.js` holds the page interactions (sticky header progress, section highlighting, scroll reveals, the trajectory explorer and the publication filters). Figures only animate while on screen, and motion is turned off when the visitor prefers reduced motion.
