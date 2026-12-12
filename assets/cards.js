@@ -89,7 +89,7 @@ window.HoverCards = function () {
   const R = {
     cv: (c) => `<div class="hc__body">
         <div class="hc__cv">
-          <a class="sheet" href="${c.href}"><img src="${c.page}" alt="First page of the CV" width="100" height="129"></a>
+          <a class="sheet" href="${c.href}"><img src="${c.page}" alt="First page of the CV" width="100" height="141"></a>
           <div>
             <b class="hc__title">Curriculum vitae</b>
             <span class="hc__sub">Updated ${month(c.updated)} · ${c.pages} pages</span>

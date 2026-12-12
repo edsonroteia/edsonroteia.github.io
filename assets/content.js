@@ -1,6 +1,5 @@
-/* Shared content for the design options. Everything here is already public on the
- * current site; nothing unpublished belongs in this file. */
-window.SITE = {
+/* Public site content. Run node scripts/render-home.cjs after editing. */
+const SITE = {
   name: 'Edson Araujo',
   first: 'Edson',
   role: 'PhD Student',
@@ -112,7 +111,7 @@ window.SITE = {
       blurb: 'Text-guided frame selection',
       authors: 'Washington Ramos, Michel Silva, <b>Edson Araujo</b>, Leandro Soriano Marcolino, Erickson Nascimento',
       href: 'https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/cvpr2020',
-      links: [['Project', 'https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/cvpr2020'], ['Code', 'https://github.com/verlab/StraightToThePoint_CVPR_2020'], ['arXiv', 'http://arxiv.org/abs/2003.14229'], ['BibTeX', 'data/cvpr2020.bib']],
+      links: [['Project', 'https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/cvpr2020'], ['Code', 'https://github.com/verlab/StraightToThePoint_CVPR_2020'], ['arXiv', 'https://arxiv.org/abs/2003.14229'], ['BibTeX', 'data/cvpr2020.bib']],
     },
     {
       id: 'wacv20', short: 'Personalized Fast-Forward', year: 2020, venue: 'WACV', star: false, topic: 'Summarization', scene: 'skim', img: 'images/wacv2020.webp',
@@ -230,7 +229,7 @@ SITE.cards = {
   },
 
   // the profile links in the header (rendered from profiles.js, see cards.js)
-  cv: { kind: 'cv', domain: 'Edson_CV.pdf', href: 'data/Edson_CV.pdf', page: 'images/papers/cv.webp', pages: 3, updated: '2025-06-18' },
+  cv: { kind: 'cv', domain: 'Edson_CV.pdf', href: 'data/Edson_CV.pdf', page: 'images/papers/cv.webp', pages: 4, updated: '2026-12-12' },
   scholar: { kind: 'scholar', logo: 'images/logos/scholar.png', domain: 'scholar.google.com', href: 'https://scholar.google.com/citations?hl=en&user=tHOHQ7IAAAAJ' },
   github: { kind: 'github', logo: 'images/logos/github.png', domain: 'github.com/edsonroteia', href: 'https://github.com/edsonroteia/' },
   x: { kind: 'x', domain: 'x.com', handle: 'edsonroteia', href: 'https://twitter.com/edsonroteia',
@@ -247,7 +246,7 @@ SITE.repos = ['cav-mae-sync', 'tta-vid', 'AVRT', 'mmfm_website'];
 // First page of each paper (page 1 of the PDF, rendered to images/papers/<id>.webp) and the PDF it links to.
 // Papers without a local first-page image use a typeset title page.
 const PDF_WITH_PREVIEW = {
-  avrt: 'data/avrt.pdf', ttavid: 'data/ttavid.pdf', omnir1: 'https://arxiv.org/pdf/2505.09439', cavmae: 'https://arxiv.org/pdf/2505.01237',
+  avrt: 'https://arxiv.org/pdf/2604.16617', ttavid: 'https://arxiv.org/pdf/2604.00696', omnir1: 'https://arxiv.org/pdf/2505.09439', cavmae: 'https://arxiv.org/pdf/2505.01237',
   tpami: 'https://arxiv.org/pdf/2203.15778', cvpr20: 'https://arxiv.org/pdf/2003.14229', wacv20: 'https://arxiv.org/pdf/1912.12655',
 };
 SITE.pubs.forEach((p) => {
@@ -255,25 +254,30 @@ SITE.pubs.forEach((p) => {
   p.documentLabel = p.pdf ? 'PDF' : 'IEEE';
   p.pdf ||= p.href;
   p.page = PDF_WITH_PREVIEW[p.id] ? `images/papers/${p.id}.webp` : null;
-  p.full = ['avrt', 'ttavid', 'omnir1', 'cavmae'].includes(p.id) ? `${p.short}: ${p.title}` : p.title;
+  p.full = ['avrt', 'ttavid', 'omnir1', 'cavmae', 'cvpr20'].includes(p.id) ? `${p.short}: ${p.title}` : p.title;
   p.lower = /^[A-Z][a-z]/.test(p.blurb) ? p.blurb[0].toLowerCase() + p.blurb.slice(1) : p.blurb;
 });
 
-/* Tiny helpers shared by the option pages. */
-window.$h = (s) => s; // marks HTML template strings
-window.page = () => new URLSearchParams(location.search).get('page') || 'home';
-window.clock = (el, fmt) => {
-  const f = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: SITE.tz, hour12: false });
-  const set = () => (el.textContent = fmt(f.format(new Date())));
-  set();
-  setInterval(set, 15000);
-};
+if (typeof window === 'undefined') {
+  module.exports = SITE;
+} else {
+  window.SITE = SITE;
 
-// ?at=<id> or ?y=<px> scrolls once the page is built, so a board panel can show a lower section
-addEventListener('DOMContentLoaded', () => {
-  const q = new URLSearchParams(location.search);
-  const el = q.get('at') && document.getElementById(q.get('at'));
-  // scrollTo, not scrollIntoView: inside a board panel, scrollIntoView would also scroll the board
-  if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY);
-  else if (q.get('y')) scrollTo(0, +q.get('y'));
-});
+  window.$h = (s) => s; // marks HTML template strings
+  window.page = () => new URLSearchParams(location.search).get('page') || 'home';
+  window.clock = (el, fmt) => {
+    const f = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: SITE.tz, hour12: false });
+    const set = () => (el.textContent = fmt(f.format(new Date())));
+    set();
+    setInterval(set, 15000);
+  };
+
+  // ?at=<id> or ?y=<px> scrolls once the page is built, so a board panel can show a lower section
+  addEventListener('DOMContentLoaded', () => {
+    const q = new URLSearchParams(location.search);
+    const el = q.get('at') && document.getElementById(q.get('at'));
+    // scrollTo, not scrollIntoView: inside a board panel, scrollIntoView would also scroll the board
+    if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY);
+    else if (q.get('y')) scrollTo(0, +q.get('y'));
+  });
+}

@@ -1,4 +1,6 @@
-Credit goes to Jon Barron's public academic website: https://jonbarron.info/. Feel free to clone this code for your own personal use.
+# Edson Araujo’s research site
+
+The original academic site was based on [Jon Barron’s website](https://jonbarron.info/).
 
 ## Analytics
 
@@ -20,13 +22,24 @@ References:
 
 ## How the homepage is built
 
-`index.html` is a static page that renders itself from a few plain scripts in `assets/`; there is no build step.
+GitHub Pages serves the checked-in `index.html`. The profile, publication titles, authors, project links and citations are readable without JavaScript. The browser adds the diagrams and moves each paper’s existing citation into its preview.
+
+After editing `assets/content.js` or the homepage templates in `scripts/render-home.cjs`, run the following from the repository root with Node.js. No package installation is needed.
+
+```sh
+node scripts/render-home.cjs
+node scripts/render-home.cjs --check
+```
+
+Commit the generated `index.html` with the source change. The script updates only the marked metadata and profile sections. Keep the optional text version in `index.md` in sync when changing the research or publications.
+
+The root `sitemap.xml` lists the homepage and the canonical URLs of the AVRT, TTA-Vid and CAV-MAE Sync project sites. Those sites live in their own repositories under `docs/`. Update the respective `lastmod` after substantive changes. Leave alternate formats, query strings and pages marked `noindex` out of the sitemap.
 
 - `assets/content.js`: all the text (bio, news, papers, roles, links). Edit this to update the page.
 - `assets/figs.js`: the method figure for each paper, drawn as SVG.
 - `assets/cards.js`: the pop-up cards for people, places and the profile links (CV, Scholar, GitHub, LinkedIn, X, Bluesky, email). GitHub and Bluesky are fetched live; the rest comes from a snapshot.
 - `assets/profiles.js`: that snapshot. Refresh it with `python3 scripts/update-profiles.py`.
-- `assets/home.js` renders the homepage and handles publication navigation, the enlarged figures and the theme switch.
+- `assets/home.js` handles publication navigation, the enlarged figures and the theme switch.
 - `assets/base.css` defines local fonts and shared styles. The homepage and profile cards use `assets/home.css` and `assets/cards.css`.
 
 `images/papers/` holds first-page previews for papers that have one. Other papers show a title and summary on hover. The method figures use photos and illustrations in `images/figs/`. Motion is turned off when the visitor prefers reduced motion.

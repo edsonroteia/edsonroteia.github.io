@@ -2,13 +2,13 @@
 
 # Edson Araujo
 
-I'm a PhD Student at [University of Tubingen](https://uni-tuebingen.de/), working with [Prof. Hilde Kuehne](https://hildekuehne.github.io/) and co-advised by [Dr. Jim Glass](https://www.csail.mit.edu/person/jim-glass) (MIT CSAIL). Our work is part of the [MIT-IBM Watson AI Sight and Sound Project](https://sightandsound.csail.mit.edu/), where I focus on audio-visual reasoning, multimodal large language models, and test-time adaptation.
+I'm a PhD Student at [University of Tübingen](https://uni-tuebingen.de/), working with [Prof. Hilde Kuehne](https://hildekuehne.github.io/) and co-advised by [Dr. Jim Glass](https://www.csail.mit.edu/person/jim-glass) (MIT CSAIL). Our work is part of the [MIT-IBM Watson AI Sight and Sound Project](https://sightandsound.csail.mit.edu/), where I focus on audio-visual reasoning, multimodal large language models, and test-time adaptation.
 
 I'm currently a Research Scientist Intern at [Meta](https://about.meta.com/) on the RL Audio team.
 
 I did my Master's in Computer Science at [UFMG](https://ufmg.br/) under the supervision of [Prof. Erickson Nascimento](https://homepages.dcc.ufmg.br/~erickson/), period in which I was able to collaborate in different research topics such as video summarization and image descriptors.
 
-[CV](https://edsonroteia.github.io/data/Edson_CV.pdf) | [Scholar](https://scholar.google.com/citations?hl=en&user=tHOHQ7IAAAAJ) | [Twitter](https://twitter.com/edsonroteia) | [Bluesky](https://bsky.app/profile/edsonroteia.bsky.social) | [GitHub](https://github.com/edsonroteia/)
+[CV](https://edsonroteia.github.io/data/Edson_CV.pdf) | [Scholar](https://scholar.google.com/citations?hl=en&user=tHOHQ7IAAAAJ) | [LinkedIn](https://www.linkedin.com/in/edsonroteia/) | [Twitter](https://twitter.com/edsonroteia) | [Bluesky](https://bsky.app/profile/edsonroteia.bsky.social) | [GitHub](https://github.com/edsonroteia/)
 
 ## News
 
@@ -83,7 +83,7 @@ Weakly-supervised RL method for text-driven video acceleration using VDAN+ archi
 ### Straight to the Point: Fast-Forwarding Videos via Reinforcement Learning Using Textual Data
 Washington Ramos, Michel Silva, **Edson Araujo**, Leandro Soriano Marcolino, Erickson Nascimento
 *CVPR 2020*
-[Project](https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/cvpr2020) | [Code](https://github.com/verlab/StraightToThePoint_CVPR_2020) | [arXiv](http://arxiv.org/abs/2003.14229) | [BibTeX](data/cvpr2020.bib)
+[Project](https://www.verlab.dcc.ufmg.br/semantic-hyperlapse/cvpr2020) | [Code](https://github.com/verlab/StraightToThePoint_CVPR_2020) | [arXiv](https://arxiv.org/abs/2003.14229) | [BibTeX](data/cvpr2020.bib)
 RL-based video acceleration using textual guidance and the VDAN architecture. SOTA on F1 and segment coverage.
 
 ### Personalizing Fast-Forward Videos Based on Visual and Textual Features from Social Network

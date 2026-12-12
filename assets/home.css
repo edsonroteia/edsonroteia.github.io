@@ -103,7 +103,8 @@ h1 { font-size: clamp(34px, 3.1vw, 46px); line-height: 1.05; letter-spacing: -.0
   @keyframes reveal-hint { from { opacity: 0; } }
 }
 
-/* Publication index */
+/* The initial HTML includes all citations, including for readers without JS. */
+.row:not([aria-expanded=true]) + .inline { display: none; }
 .row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: baseline; position: relative; padding: 7px 0; font-size: 15px; line-height: 1.45; }
 .row[aria-current], .row[aria-expanded=true], .row:hover { color: var(--blue); }
 .row[aria-current] b, .row[aria-expanded=true] b { font-weight: 700; }
@@ -179,7 +180,7 @@ h1 { font-size: clamp(34px, 3.1vw, 46px); line-height: 1.05; letter-spacing: -.0
 .stage .fig { height: 100%; min-height: 0; }
 .fig-svg { width: 100%; height: auto; overflow: visible; font-family: Figtree, system-ui, sans-serif; }
 .stage .fig-svg { height: 100%; }
-.details { margin: 20px 0 0; }
+.stage .details { margin: 20px 0 0; }
 .caption { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 24px; }
 .caption .sheet { width: clamp(78px, 7.4vw, 108px); margin-top: 5px; }
 .kicker { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 1.2; color: var(--blue); font-weight: 600; }
@@ -221,7 +222,7 @@ dialog p { padding: 16px 4%; border-top: 1px solid var(--hair); text-wrap: prett
   .layout { --offset: 32px; }
   .tools { padding-block: 6px; }
   .stage .art { padding-block: 14px; max-height: 42vh; }
-  .details, .acts { margin-top: 15px; }
+  .stage .details, .acts { margin-top: 15px; }
   h3 { font-size: 22px; }
   .example { padding-block: 18px; }
   .topic { padding-block: 14px; }
